@@ -74,7 +74,7 @@ test('glob cancellation and minimatch amplification fixes are present in every a
   for (const version of versions('glob')) assert.ok(atLeast(version, '14.0.2'), version)
   for (const version of versions('minimatch')) {
     const major = Number(version.split('.')[0])
-    if (major >= 7) assert.ok(atLeast(version, '11.0.1'), version)
+    if (major >= 7) assert.ok(atLeast(version, '11.0.10'), version)
   }
 })
 
@@ -111,4 +111,11 @@ test('URI and IP parsers cannot regress to the vulnerable override versions', ()
 test('serialized JavaScript cannot regress to the vulnerable script-closing versions', () => {
   assert.ok(versions('serialize-javascript').length > 0)
   for (const version of versions('serialize-javascript')) assert.ok(atLeast(version, '7.1.3'), version)
+})
+
+test('December command spawning and minifier patches are retained', () => {
+  for (const [name, minimum] of [['cross-spawn', '7.1.1'], ['terser', '5.51.3']]) {
+    assert.ok(versions(name).length > 0)
+    for (const version of versions(name)) assert.ok(atLeast(version, minimum), `${name}@${version}`)
+  }
 })
