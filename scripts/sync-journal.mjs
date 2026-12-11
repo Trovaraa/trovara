@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -74,8 +75,10 @@ function normalizePost(raw, coverImage) {
   if (!post) throw new Error('Journal API returned an invalid post')
 
   const slug = safeSlug(post.slug)
-  const title = asString(post.title).trim()
-  const bodyMarkdown = asString(post.bodyMarkdown).trim()
+  const rawTitle = asString(post.title)
+  const rawBody = asString(post.bodyMarkdown)
+  const title = rawTitle.trim()
+  const bodyMarkdown = rawBody.trim()
   if (!title || !bodyMarkdown) {
     throw new Error(`Journal post ${slug} is missing a title or body`)
   }
@@ -90,6 +93,11 @@ function normalizePost(raw, coverImage) {
     tags: asStringArray(post.tags),
     coverEmoji: 'sprout',
     coverImage,
+    // Older OS versions omit the revision. Use the same raw-content hash so
+    // the player can find the audio when the matching OS release comes online.
+    narrationRevision: /^[0-9a-f]{64}$/.test(asString(post.narrationRevision))
+      ? post.narrationRevision
+      : createHash('sha256').update(JSON.stringify([rawTitle, rawBody])).digest('hex'),
     published: true,
     bodyMarkdown,
   }

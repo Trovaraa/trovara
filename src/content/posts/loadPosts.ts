@@ -17,6 +17,7 @@ interface GeneratedJournalPost {
   tags?: unknown
   coverEmoji?: unknown
   coverImage?: unknown
+  narrationRevision?: unknown
   published?: unknown
   bodyMarkdown?: unknown
 }
@@ -180,6 +181,7 @@ function parseGeneratedPost(raw: GeneratedJournalPost): JournalPost | null {
   const slug = asString(raw.slug)
   const title = asString(raw.title)
   const markdown = asString(raw.bodyMarkdown).trim()
+  const narrationRevision = asString(raw.narrationRevision)
   if (!slug || !title || !markdown) return null
 
   return {
@@ -192,6 +194,7 @@ function parseGeneratedPost(raw: GeneratedJournalPost): JournalPost | null {
     tags: asStringArray(raw.tags),
     coverEmoji: asString(raw.coverEmoji, 'sprout'),
     coverImage: asString(raw.coverImage) || undefined,
+    narrationRevision: /^[0-9a-f]{64}$/.test(narrationRevision) ? narrationRevision : undefined,
     readTimeMinutes: estimateReadTime(markdown),
     published: asBoolean(raw.published, true),
     html: renderSafeMarkdown(markdown),
