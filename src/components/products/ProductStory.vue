@@ -18,8 +18,7 @@ const chapters = computed(() => {
     { ...last, label: story.value.label }]
 })
 
-// One screen of natural scrolling between each pair of chapters. Use ordinary
-// stacked sections when a pinned scene cannot comfortably fit, or motion is off.
+// Stack the chapters when a pinned scene cannot comfortably fit, or motion is off.
 const animated = useMediaQuery(
   '(prefers-reduced-motion: no-preference) and (min-width: 760px) and (min-height: 580px), ' +
   '(prefers-reduced-motion: no-preference) and (min-width: 350px) and (max-width: 759px) and (min-height: 675px)',
@@ -209,7 +208,9 @@ function jump(index: number) {
   padding-block: 4rem;
 }
 .chapter + .chapter { border-top: 1px solid var(--rule); }
-.pinned { height: 300svh; }
+/* One visible stage plus 60svh of native travel per chapter change.
+   Both manual scrolling and chapter buttons measure this same track. */
+.pinned { height: 220svh; }
 .pinned .stage { position: sticky; top: 0; height: 100svh; }
 .pinned .spread {
   position: relative;
@@ -224,17 +225,17 @@ function jump(index: number) {
   padding-block: 0;
   border: none;
   z-index: 1;
-  transition: opacity .25s .1s, transform .35s .1s;
+  transition: opacity .15s ease-in, transform .18s ease-out;
 }
 .pinned .chapter[inert] {
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-26px);
-  transition: opacity .15s, transform .23s;
+  transform: translateY(-10px);
+  transition: opacity .09s ease-out, transform .12s;
 }
-.pinned .chapter.upcoming { transform: translateY(26px); }
+.pinned .chapter.upcoming { transform: translateY(10px); }
 .title:focus { outline: none; }
-.pinned .copy { transition: opacity .42s, transform .42s; }
+.pinned .copy { transition: opacity .18s, transform .18s; }
 @media (min-width: 760px) {
   .pinned .entrance { transform: translateY(14px); opacity: 0; }
   .pinned .chapter:first-child:focus-within .entrance { transform: none; opacity: 1; }

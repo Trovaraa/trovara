@@ -5,9 +5,9 @@ import { ease } from './henMotion'
 
 const props = defineProps<{ product: Exclude<StoryId, 'eggs'>, position: number, choice: number }>()
 const output = computed(() => stories[props.product].options[props.choice].image)
-const open = computed(() => ease(props.position, .12, .91))
-const process = computed(() => ease(props.position, 1.08, 1.84))
-const format = computed(() => ease(props.position, 1.25, 1.92))
+const open = computed(() => ease(props.position, 0, .9))
+const process = computed(() => ease(props.position, 1, 1.8))
+const format = computed(() => ease(props.position, 1.15, 1.85))
 const ingredient = computed(() => {
   if (props.product === 'plantain') return props.choice ? 'slice' : null
   return props.product === 'palm-oil' ? 'palm-fruit' : 'wedge'
@@ -17,13 +17,13 @@ const ingredient = computed(() => {
 // coconut halves open outwards. Keep the final format independently switchable.
 function falling(i: number) {
   const oil = props.product === 'palm-oil'
-  const t = ease(props.position, (oil ? .1 : 1.08) + i * .045, (oil ? .64 : 1.57) + i * .045)
-  const x = (i % 2 ? -1 : 1) * (9 + i * 4) * Math.sin(Math.PI * t)
+  const t = ease(props.position, (oil ? 0 : 1) + i * .045, (oil ? .6 : 1.54) + i * .045)
+  // Move in piece widths and heights so scrolling never changes layout.
+  const arc = Math.sin(Math.PI * t)
+  const x = (i % 2 ? -1 : 1) * (48 + i * 21) * arc
   return {
-    left: `${41 + x}%`,
-    top: `${16 + 46 * t}%`,
-    opacity: Math.sin(Math.PI * t),
-    transform: `rotate(${i * 43 + t * 170}deg) scale(${1 - .75 * t})`,
+    opacity: arc,
+    transform: `translate(${x}%, ${242 * t}%) rotate(${i * 43 + t * 170}deg) scale(${1 - .75 * t})`,
   }
 }
 </script>
@@ -59,7 +59,7 @@ function falling(i: number) {
       <img v-for="i in 6" :key="i" class="piece" :src="`/images/products/story-${ingredient}.webp`" :style="falling(i)" alt="">
     </div>
     <div class="layer" :style="{
-      opacity: ease(position, 1.37, 1.73),
+      opacity: ease(position, 1.29, 1.66),
       transform: `translateY(${21 * (1 - format)}%) rotate(${(product === 'plantain' ? -64 : 12) * (1 - format)}deg) scale(${.56 + format * .44})`,
     }">
       <Transition name="swap">
@@ -74,18 +74,18 @@ function falling(i: number) {
 .produce { filter: drop-shadow(8px 22px 18px #59340633); }
 img { height: 100%; width: 100%; object-fit: contain; }
 .bunch { inset: 1%; }
-.ripe { transition: opacity .42s; }
+.ripe { transition: opacity .18s; }
 .hiddenFruit { opacity: 0; }
 .whole, .result { inset: 6%; width: 88%; height: 88%; }
 .palms { rotate: 10deg; }
 .half { inset: 23%; width: 54%; height: 54%; }
-.piece { width: 19%; height: 19%; }
-.swap-enter-active, .swap-leave-active { transition: opacity .25s, transform .38s; }
+.piece { inset: 16% auto auto 41%; width: 19%; height: 19%; }
+.swap-enter-active, .swap-leave-active { transition: opacity .15s, transform .2s; }
 .swap-enter-from { opacity: 0; transform: translateX(12%) rotate(9deg) scale(.8); }
 .swap-leave-to { opacity: 0; transform: translateX(-8%) rotate(-9deg) scale(.77); }
 @media (prefers-reduced-motion: no-preference) {
-  .swing { animation: swing 1.15s cubic-bezier(.16,.76,.17,1) both; transform-origin: 80% 10%; }
-  .whole { animation: settle .9s ease-out backwards; }
+  .swing { animation: swing .6s cubic-bezier(.16,.76,.17,1) both; transform-origin: 80% 10%; }
+  .whole { animation: settle .45s ease-out backwards; }
 }
 @keyframes settle { from { translate: 8% -10%; rotate: -9deg; } }
 @keyframes swing {
