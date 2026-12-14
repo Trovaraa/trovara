@@ -6,6 +6,7 @@ import JournalCard from '../components/ui/JournalCard.vue'
 import NewsletterSubscribe from '../components/ui/NewsletterSubscribe.vue'
 import StructuredData from '../components/StructuredData.vue'
 import JournalEngagement from '../components/journal/JournalEngagement.vue'
+import JournalNarration from '../components/journal/JournalNarration.vue'
 import { applyPageMeta } from '../composables/usePageMeta'
 import { formatPublishedDate } from '../lib/date'
 import { canonicalUrl } from '../lib/canonical'
@@ -115,6 +116,7 @@ watch(
 
     <article class="py-12 md:py-16 bg-white">
       <div class="container-trovara max-w-3xl">
+        <JournalNarration v-if="post.narrationRevision" :slug="post.slug" :revision="post.narrationRevision" />
         <div class="journal-content" v-html="post.html" />
 
         <div v-if="post.tags.length" class="flex flex-wrap gap-2 mt-12 pt-8 border-t border-gray-100">

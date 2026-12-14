@@ -88,6 +88,7 @@ export interface JournalPost {
   tags: string[]
   coverEmoji: string
   coverImage?: string
+  narrationRevision?: string
   readTimeMinutes: number
   published: boolean
   html: string
