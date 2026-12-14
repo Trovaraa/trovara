@@ -32,7 +32,7 @@ const harvestWindows = [
     product: 'Coconut',
     period: 'June 2027',
     status: 'forecast' as const,
-    note: 'First commercial harvest forecast; milk, chips, and oil planned after',
+    note: 'First harvest forecast. Flour, oil, milk and chips are planned to follow.',
   },
   {
     product: 'Pasture-raised eggs',
@@ -65,13 +65,13 @@ const productLines = [
   },
   {
     title: 'Coconut',
-    detail: 'Mature whole fruit for retail and processing, with milk, chips, and oil planned after harvest.',
+    detail: 'Mature whole coconuts for retail and processing.',
     points: ['First harvest forecast for June 2027', 'Mesh bags or custom bulk'],
   },
   {
-    title: 'Coconut Milk, Chips & Oil',
-    detail: 'Farm-direct processed coconut formats for homes, chefs, and food manufacturers.',
-    points: ['Planned after coconut harvest', 'Retail and food-service packs'],
+    title: 'Coconut Flour, Oil, Milk & Chips',
+    detail: 'Finely milled coconut flour for bakeries, cold-pressed oil for cooking, coconut milk and toasted chips.',
+    points: ['Planned after coconut harvest', 'Ask about pack sizes for each product'],
   },
   {
     title: 'Pasture-raised Eggs',
