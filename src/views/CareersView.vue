@@ -58,18 +58,12 @@ onMounted(load)
 
 <template>
   <div>
-    <section class="pt-28 pb-12 sm:pt-32 sm:pb-16 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10 text-center max-w-3xl mx-auto">
-        <p class="section-subheading text-trovara-gold-300 mb-4">Careers</p>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">Grow with Trovara</h1>
-        <p class="text-white/70 text-lg leading-relaxed">
-          Open roles on the team building regenerative food in Abeokuta for buyers across Nigeria.
-        </p>
-      </div>
-    </section>
+    <header class="page-intro">
+      <h1>Work at Trovara</h1>
+      <p>Open roles on our farm team in Abeokuta, Ogun State.</p>
+    </header>
 
-    <section class="py-12 md:py-16">
+    <section class="pb-16">
       <div class="container-trovara max-w-4xl mx-auto">
         <div v-if="loading" class="text-trovara-muted">Loading open roles…</div>
         <div v-else-if="error" class="rounded-2xl border border-trovara-border bg-trovara-cream/40 p-6">
@@ -90,16 +84,16 @@ onMounted(load)
           <article
             v-for="post in posts"
             :key="post.id"
-            class="flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4 rounded-2xl border border-trovara-border bg-white p-5 sm:p-6"
+            class="flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4 border-t border-(--tv-border) py-7"
           >
             <div class="min-w-0 flex-1">
-              <p class="text-xs font-bold uppercase tracking-wide text-trovara-gold mb-2">
+              <p class="text-sm text-(--tv-leaf) mb-2">
                 {{ employmentLabel[post.employmentType] || post.employmentType }}
                 <span v-if="post.engagementDetails"> · {{ post.engagementDetails }}</span>
                 <span v-if="post.department"> · {{ post.department }}</span>
                 <span v-if="post.location"> · {{ post.location }}</span>
               </p>
-              <h2 class="text-2xl font-black text-trovara-dark mb-2">
+              <h2 class="farm-title text-3xl mb-2">
                 <RouterLink class="hover:text-trovara-green" :to="`/careers/${post.slug}`">
                   {{ post.title }}
                 </RouterLink>

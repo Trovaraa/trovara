@@ -86,24 +86,18 @@ function reset() {
   <div :class="variant === 'footer' ? 'grid md:grid-cols-2 gap-8 md:gap-12 items-center' : ''">
     <div v-if="title || description || variant === 'footer'">
       <p
-        v-if="variant !== 'inline'"
-        class="text-trovara-gold-300 text-xs font-bold uppercase tracking-widest mb-3"
-      >
-        Stay in the harvest loop
-      </p>
-      <p
-        v-else
+        v-if="variant === 'inline'"
         class="text-trovara-green text-xs font-bold uppercase tracking-widest mb-3"
       >
         Newsletter
       </p>
       <h3
         :class="[
-          'text-2xl md:text-3xl font-black mb-3',
+          'text-3xl md:text-4xl font-display font-normal mb-3',
           variant === 'inline' ? 'text-trovara-dark' : 'text-white',
         ]"
       >
-        {{ title ?? 'Updates from the farm, straight to your inbox.' }}
+        {{ title ?? 'Letters from the farm' }}
       </h3>
       <p
         :class="[
@@ -113,7 +107,7 @@ function reset() {
       >
         {{
           description ??
-            'Be first to hear about new harvests, fresh product launches, recipes for plantain and coconut, and the occasional behind-the-scenes story. No spam, ever.'
+            'We’ll send harvest dates, recipes and the occasional note about what’s happening on the farm.'
         }}
       </p>
     </div>
@@ -144,10 +138,10 @@ function reset() {
               autocomplete="name"
               placeholder="Full name"
               :class="[
-                'w-full px-4 py-3.5 rounded-xl border text-sm transition focus:outline-hidden focus:ring-2 focus:ring-trovara-gold focus:border-transparent',
+                'w-full px-4 py-3.5 rounded-sm border text-sm transition focus:outline-hidden focus:ring-2 focus:ring-trovara-gold focus:border-transparent',
                 variant === 'inline'
                   ? 'bg-white border-gray-200 text-trovara-dark placeholder-gray-400'
-                  : 'bg-white/10 border-white/20 text-white placeholder-white/40',
+                  : 'bg-white/10 border-white/45 text-white placeholder-white/70',
               ]"
               :disabled="newsletter.status === 'loading'"
               @input="newsletter.error = ''"
@@ -163,10 +157,10 @@ function reset() {
               autocomplete="email"
               placeholder="you@example.com"
               :class="[
-                'w-full px-4 py-3.5 rounded-xl border text-sm transition focus:outline-hidden focus:ring-2 focus:ring-trovara-gold focus:border-transparent',
+                'w-full px-4 py-3.5 rounded-sm border text-sm transition focus:outline-hidden focus:ring-2 focus:ring-trovara-gold focus:border-transparent',
                 variant === 'inline'
                   ? 'bg-white border-gray-200 text-trovara-dark placeholder-gray-400'
-                  : 'bg-white/10 border-white/20 text-white placeholder-white/40',
+                  : 'bg-white/10 border-white/45 text-white placeholder-white/70',
               ]"
               :disabled="newsletter.status === 'loading'"
               @input="newsletter.error = ''"
@@ -182,10 +176,10 @@ function reset() {
             autocomplete="tel"
             placeholder="Phone number (optional)"
             :class="[
-              'w-full px-4 py-3.5 rounded-xl border text-sm transition focus:outline-hidden focus:ring-2 focus:ring-trovara-gold focus:border-transparent',
+              'w-full px-4 py-3.5 rounded-sm border text-sm transition focus:outline-hidden focus:ring-2 focus:ring-trovara-gold focus:border-transparent',
               variant === 'inline'
                 ? 'bg-white border-gray-200 text-trovara-dark placeholder-gray-400'
-                : 'bg-white/10 border-white/20 text-white placeholder-white/40',
+                : 'bg-white/10 border-white/45 text-white placeholder-white/70',
             ]"
             :disabled="newsletter.status === 'loading'"
             @input="
@@ -239,8 +233,8 @@ function reset() {
         <button
           type="submit"
           :disabled="newsletter.status === 'loading'"
-          class="btn-gold w-full sm:w-auto px-6 py-3.5 text-sm"
-          :class="newsletter.status === 'loading' ? 'opacity-75 cursor-not-allowed' : ''"
+          class="w-full sm:w-auto px-6 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-75"
+          :class="variant === 'footer' ? 'bg-[#fcf8ee] text-[#143b29] rounded-sm font-semibold hover:bg-[#e8efd9]' : 'btn-primary'"
         >
           <span v-if="newsletter.status === 'loading'" class="inline-flex items-center gap-2">
             <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">

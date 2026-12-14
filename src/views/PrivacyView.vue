@@ -263,15 +263,8 @@ const thirdParties = [
             <div id="use" class="scroll-mt-28">
               <h2 class="text-2xl md:text-3xl font-black text-trovara-dark mb-4">4. How We Use Your Information</h2>
               <p class="text-gray-700 leading-relaxed mb-4">We use your personal data to:</p>
-              <ul class="space-y-3">
-                <li v-for="use in dataUses" :key="use" class="flex gap-3 text-gray-700">
-                  <span class="flex-shrink-0 mt-1 w-5 h-5 rounded-full bg-trovara-green/10 text-trovara-green flex items-center justify-center">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
-                    </svg>
-                  </span>
-                  <span class="leading-relaxed">{{ use }}</span>
-                </li>
+              <ul class="farm-notes text-gray-700">
+                <li v-for="use in dataUses" :key="use">{{ use }}</li>
               </ul>
               <p class="text-gray-700 leading-relaxed mt-6">
                 We do <strong>not</strong> sell your personal data, and we do not use it for

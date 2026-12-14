@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import SectionHeader from '../components/ui/SectionHeader.vue'
-import StatCard from '../components/ui/StatCard.vue'
-import BrandIcon from '../components/brand/BrandIcon.vue'
 import type { TeamMember } from '../types'
 
 const selectedMember = ref<TeamMember | null>(null)
@@ -26,42 +24,6 @@ onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown)
   document.body.style.overflow = ''
 })
-
-
-const milestones = [
-  {
-    year: 'Our Beginning',
-    title: 'One Regenerative Farm Plan',
-    desc: 'Trovara began with 24 acres and a clear purpose: build a trusted food company around healthy soil, transparent production, and products people use every day.',
-  },
-  {
-    year: 'Crop Establishment',
-    title: 'Coconut & Plantain',
-    desc: 'We established tropical crop lines for mature coconut and green or ripe plantain, with first harvests forecast for plantain in March 2027 and coconut in June 2027.',
-  },
-  {
-    year: 'Farm Diversification',
-    title: 'Palm Oil, Chicken & Eggs',
-    desc: 'We added traceable palm oil and designed pasture-raised chicken and egg production around open grass, animal welfare, and transparent handling. Palm oil and chicken target first supply in December 2026; eggs remain on waitlist until their first date is confirmed.',
-  },
-  {
-    year: 'December 2026',
-    title: 'First Supply Window',
-    desc: 'Our roadmap targets first supplies of pasture-raised chicken and palm oil in December 2026, followed by plantain (March 2027) and coconut (June 2027). Eggs stay on the waitlist until availability is confirmed.',
-  },
-  {
-    year: 'Today',
-    title: 'Five Product Lines, One Standard',
-    desc: 'Coconut, plantain, palm oil, pasture-raised chicken, and eggs are being built for traceable supply across Nigeria - with milk, chips, oil, flour, and other formats planned after first harvest.',
-  },
-]
-
-const stats = [
-  { value: '24', label: 'Acres in our farm plan', icon: 'land' },
-  { value: '5',  label: 'Planned product lines', icon: 'harvest' },
-  { value: '1',  label: 'Integrated farm system', icon: 'natural' },
-  { value: '1',  label: 'Closed-loop farm system', icon: 'quality' },
-]
 
 const team: TeamMember[] = [
   {
@@ -123,161 +85,61 @@ const team: TeamMember[] = [
 <template>
   <div>
 
-    <!-- Hero -->
-    <section class="pt-32 pb-20 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10">
-        <div class="max-w-3xl">
-          <p class="section-subheading text-trovara-gold-300 mb-4">About Trovara</p>
-          <h1 class="text-5xl md:text-6xl font-black text-white mb-6">
-            Better farming for better food.
-          </h1>
-          <p class="text-white/70 text-lg leading-relaxed max-w-xl">
-            Better food should not come at the expense of the land. At Trovara, we care for food and soil.
+    <section id="story" class="container-trovara grid md:grid-cols-2 items-center gap-8 md:gap-16 pt-32 pb-16 md:pt-40">
+      <div>
+        <h1 class="farm-title text-5xl md:text-6xl lg:text-7xl">Our first coconut seedlings</h1>
+        <p class="mt-7 leading-7 text-(--tv-note)">
+          Trovara started with a handful of coconut seedlings in Ogun State.
+          Our name means “to find”. One of our first jobs was finding varieties that would grow well on this land.
+        </p>
+        <p class="mt-4 leading-7 text-(--tv-note)">
+          Our 24-acre plan now includes plantain, oil palm, pasture-raised chickens and laying hens. We’re finding ways to return what’s left after harvest to the soil, starting with coconut husks as mulch.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-x-6">
+          <RouterLink to="/farm/" class="farm-link">How we farm</RouterLink>
+          <RouterLink to="/products/" class="farm-link">Harvest forecasts</RouterLink>
+        </div>
+      </div>
+      <img src="/images/products/story-coconut.webp" class="mx-auto w-4/5 max-w-108" alt="Mature coconut in its fibrous shell" />
+    </section>
+
+    <section class="bg-trovara-light py-14 md:py-18">
+      <div class="container-trovara grid md:grid-cols-2 gap-10 md:gap-16">
+        <div>
+          <h2 class="farm-title text-4xl mb-5">Our first harvests</h2>
+          <p class="leading-7 text-(--tv-note)">
+            We expect our first palm oil and chicken in December 2026, plantain in March 2027 and coconut in June 2027.
+            These are forecasts. We’ll confirm a date for eggs when the flock is ready.
+          </p>
+        </div>
+        <div>
+          <h2 class="farm-title text-4xl mb-5">Why we keep records</h2>
+          <p class="leading-7 text-(--tv-note)">
+            A buyer should be able to ask where a product grew, when it was picked and how it was handled.
+            We’re building our records around those questions as we prepare to supply customers across Nigeria.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Story -->
-    <section id="story" class="py-20 md:py-28 bg-white">
-      <div class="container-trovara">
-        <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div>
-            <SectionHeader
-              eyebrow="Our story"
-              title="Started on tropical land in Ogun State."
-              subtitle="Trovara Farm began with a patch of tropical land, a handful of coconut seedlings, and a simple bet: great food starts with how you farm."
-            />
-            <p class="text-gray-500 leading-relaxed mb-6">
-              The name TROVARA means "to find", and that is what we set out to do: find strong
-              varieties, sound farming practices, and an honest path from soil to table.
-            </p>
-            <p class="text-gray-500 leading-relaxed">
-              Today we are developing coconut, plantain, palm oil, chicken, and egg production
-              inside one regenerative plan. We are adding crops and formats as harvest windows open,
-              and building a brand buyers can trust.
-            </p>
-            <blockquote class="mt-6 font-semibold leading-7 text-trovara-dark">
-              Trust cannot be bought. It cannot be advertised into existence. It has to be earned, harvest after harvest, delivery after delivery.
-            </blockquote>
-          </div>
-
-          <div class="self-start overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-xs">
-            <img
-              src="/brand/trovara-social-card-v2.png"
-              alt="Trovara - Food you can trust from a farm built for tomorrow"
-              class="w-full h-auto object-cover"
-              width="1200"
-              height="630"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats -->
-    <section class="py-16 bg-trovara-green">
-      <div class="container-trovara">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          <StatCard
-            v-for="stat in stats"
-            :key="stat.label"
-            :value="stat.value"
-            :label="stat.label"
-            :icon="stat.icon"
-            dark
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- Timeline -->
-    <section class="py-20 md:py-28 bg-trovara-cream">
-      <div class="container-trovara">
-        <SectionHeader
-          eyebrow="How we got here"
-          title="Milestones on the farm plan"
-          center
-        />
-        <div class="max-w-3xl mx-auto">
-          <div class="relative">
-            <!-- Timeline line -->
-            <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-trovara-green/20" />
-
-            <div
-              v-for="(milestone, i) in milestones"
-              :key="i"
-              class="relative flex gap-8 mb-10 last:mb-0"
-            >
-              <!-- Dot -->
-              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-trovara-green flex items-center justify-center z-10 shadow-md">
-                <span class="text-white text-xs font-bold">{{ i + 1 }}</span>
-              </div>
-
-              <!-- Content -->
-              <div class="bg-white rounded-2xl p-6 flex-1 shadow-xs">
-                <span class="text-trovara-green text-xs font-bold uppercase tracking-widest">{{ milestone.year }}</span>
-                <h3 class="text-trovara-dark font-bold text-lg mt-1 mb-2">{{ milestone.title }}</h3>
-                <p class="text-gray-500 text-sm leading-relaxed">{{ milestone.desc }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mission & Vision -->
-    <section class="py-20 md:py-28 bg-white">
-      <div class="container-trovara">
-        <SectionHeader eyebrow="What Drives Us" title="Mission & Vision" center />
-        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <div class="bg-trovara-green rounded-3xl p-8 lg:p-10 text-white">
-            <BrandIcon name="target" class="w-12 h-12 mb-5 icon-on-dark" />
-            <h3 class="text-2xl font-black mb-4">Our Mission</h3>
-            <p class="text-white/80 leading-relaxed">
-              Trovara creates trusted food products with traceability, lower waste and deeper customer connection.
-            </p>
-          </div>
-          <div class="bg-trovara-light rounded-3xl p-8 lg:p-10">
-            <BrandIcon name="world" class="w-12 h-12 mb-5" />
-            <h3 class="text-2xl font-black text-trovara-dark mb-4">Our Vision</h3>
-            <p class="text-gray-500 leading-relaxed">
-              Trovara is building a regenerative food company that turns African farms into trusted sources of
-              premium, traceable and climate-resilient food.
-            </p>
-          </div>
-        </div>
-
-        <div class="max-w-4xl mx-auto mt-12">
-          <SectionHeader
-            eyebrow="How We Work"
-            title="Core principles"
-            center
-          />
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <div
-              v-for="principle in ['Trust', 'Quality', 'Consistency', 'Regeneration', 'Innovation', 'Community']"
-              :key="principle"
-              class="bg-trovara-cream rounded-2xl px-4 py-5 text-center"
-            >
-              <p class="font-bold text-trovara-dark text-sm">{{ principle }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section class="container-trovara py-16">
+      <h2 class="farm-title text-4xl mb-8">Our mission</h2>
+      <p class="max-w-3xl text-lg leading-8 text-(--tv-note)">
+        We want people to know where their food came from. For Trovara, that means keeping reliable records,
+        reducing waste and working with our neighbours to care for the soil. Our longer-term goal is to make
+        traceable food from African farms a dependable choice for households and businesses.
+      </p>
     </section>
 
     <!-- Team -->
-    <section class="py-20 bg-trovara-cream">
+    <section class="py-16 border-y border-(--tv-border)">
       <div class="container-trovara">
-        <SectionHeader eyebrow="The People Behind the Farm" title="Our Team" center />
+        <SectionHeader title="Meet the team" />
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           <article
             v-for="member in team"
             :key="member.name"
-            class="team-card bg-white rounded-2xl p-8 text-center shadow-xs hover:shadow-md transition-shadow"
+            class="team-card p-5 text-center"
           >
             <button
               type="button"
@@ -381,11 +243,11 @@ const team: TeamMember[] = [
     </Teleport>
 
     <!-- CTA -->
-    <section class="py-16 bg-trovara-dark text-white text-center">
+    <section class="py-16 text-center">
       <div class="container-trovara max-w-2xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-black mb-4">Ready to work with us?</h2>
-        <p class="text-white/60 mb-8">Share waitlist interest, wholesale forecasts, or a distribution brief and we will plan supply with you.</p>
-        <RouterLink to="/contact" class="btn-gold text-base px-8 py-4">
+        <h2 class="farm-title text-4xl mb-4">Working with Trovara</h2>
+        <p class="text-(--tv-note) mb-6">Tell us what you’d like to buy or distribute and where you’re based.</p>
+        <RouterLink to="/contact" class="btn-primary">
           Contact Trovara Farm
         </RouterLink>
       </div>

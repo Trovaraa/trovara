@@ -46,7 +46,7 @@ const companyLinkColumns = [links.company.slice(0, 6), links.company.slice(6)]
 </script>
 
 <template>
-  <footer class="bg-trovara-dark text-white">
+  <footer class="bg-[#10291e] text-white">
 
     <section v-if="showNewsletterSignup" class="border-b border-white/10">
       <div class="container-trovara py-14 lg:py-16">
@@ -61,11 +61,8 @@ const companyLinkColumns = [links.company.slice(0, 6), links.company.slice(6)]
           <RouterLink to="/" class="flex items-center gap-2.5 mb-6 group w-fit" @click="onHomeClick">
             <TrovaraLogo tone="light" />
           </RouterLink>
-          <p class="text-trovara-gold font-semibold text-sm italic mb-3">
-            Food you can trust, from a farm built for tomorrow.
-          </p>
-          <p class="text-white/60 text-sm leading-relaxed max-w-xs mb-6">
-            Tropical produce, palm oil, and pasture-raised poultry grown with integrity on one regenerative farm.
+          <p class="mt-4 text-white/75 text-sm leading-relaxed max-w-xs mb-6">
+            Plantain, coconut, palm oil and pasture-raised poultry from Ogun State, Nigeria.
           </p>
           <div class="flex items-center gap-3" aria-label="Trovara on social media">
             <a
@@ -75,7 +72,7 @@ const companyLinkColumns = [links.company.slice(0, 6), links.company.slice(6)]
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="link.label"
-              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 hover:text-trovara-gold hover:border-trovara-gold/50 hover:bg-white/5 transition-colors"
+              class="inline-flex h-11 w-11 items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors"
             >
               <svg
                 v-if="link.id === 'facebook'"
@@ -133,14 +130,14 @@ const companyLinkColumns = [links.company.slice(0, 6), links.company.slice(6)]
                 <a
                   v-if="'href' in link && link.href"
                   :href="link.href"
-                  class="inline-flex min-h-11 items-center text-white/60 hover:text-trovara-gold text-sm transition-colors"
+                  class="inline-flex min-h-11 items-center text-white/75 hover:text-white hover:underline text-sm transition-colors"
                 >
                   {{ link.label }}
                 </a>
                 <RouterLink
                   v-else
                   :to="link.to ?? '/'"
-                  class="inline-flex min-h-11 items-center text-white/60 hover:text-trovara-gold text-sm transition-colors"
+                  class="inline-flex min-h-11 items-center text-white/75 hover:text-white hover:underline text-sm transition-colors"
                 >
                   {{ link.label }}
                 </RouterLink>
@@ -155,7 +152,7 @@ const companyLinkColumns = [links.company.slice(0, 6), links.company.slice(6)]
             <li v-for="link in links.products" :key="link.label">
               <RouterLink
                 :to="link.to"
-                class="inline-flex min-h-11 items-center text-white/60 hover:text-trovara-gold text-sm transition-colors"
+                class="inline-flex min-h-11 items-center text-white/75 hover:text-white hover:underline text-sm transition-colors"
               >
                 {{ link.label }}
               </RouterLink>
@@ -173,19 +170,19 @@ const companyLinkColumns = [links.company.slice(0, 6), links.company.slice(6)]
         <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <RouterLink
             to="/privacy"
-            class="inline-flex min-h-11 items-center text-white/40 hover:text-trovara-gold text-sm transition-colors"
+            class="inline-flex min-h-11 items-center text-white/70 hover:text-white hover:underline text-sm transition-colors"
           >
             Privacy Policy
           </RouterLink>
           <RouterLink
             to="/terms"
-            class="inline-flex min-h-11 items-center text-white/40 hover:text-trovara-gold text-sm transition-colors"
+            class="inline-flex min-h-11 items-center text-white/70 hover:text-white hover:underline text-sm transition-colors"
           >
             Terms of Service
           </RouterLink>
           <button
             type="button"
-            class="min-h-11 text-white/40 hover:text-trovara-gold text-sm transition-colors"
+            class="min-h-11 text-white/70 hover:text-white hover:underline text-sm transition-colors"
             @click="openConsentBanner"
           >
             Cookie Preferences

@@ -162,7 +162,7 @@ function jump(index: number) {
 .story {
   --ink: #143b29;
   --secondary: #425746;
-  --gold: #996113;
+  --accent: #346947;
   --rule: #163f291f;
   --paper: #fcf8ee;
   --header: 72px;
@@ -172,7 +172,7 @@ function jump(index: number) {
 :global(.dark .story) {
   --ink: #fdf7e6;
   --secondary: #d3ddce;
-  --gold: #f5c168;
+  --accent: #c3dca8;
   --rule: #f8efd236;
   --paper: #10291e;
 }
@@ -195,9 +195,9 @@ function jump(index: number) {
   z-index: 2;
 }
 .story-links a { min-height: 44px; gap: 10px; font-size: 13px; font-weight: 600; }
-.story-links a:hover, .next:hover { color: var(--gold); }
+.story-links a:hover, .next:hover { color: var(--accent); }
 .other-stories { display: flex; gap: clamp(16px, 2.8vw, 36px); }
-.other-stories [aria-current] { color: var(--gold); text-decoration: underline; text-underline-offset: 7px; }
+.other-stories [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 7px; }
 .replay { position: absolute; bottom: -48px; left: 0; color: var(--secondary); }
 @media (prefers-reduced-motion: reduce) { .replay { display: none; } }
 .story-links span, .actions span { font-size: 1.35em; line-height: 1; }
@@ -256,7 +256,7 @@ function jump(index: number) {
   content: '';
   width: 30px;
   height: 2px;
-  background: #d79a2d;
+  background: var(--accent);
 }
 .title {
   color: var(--ink);
@@ -267,11 +267,11 @@ function jump(index: number) {
 }
 .title em {
   display: block;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.06em;
   letter-spacing: -.047em;
-  color: var(--gold);
+  color: var(--accent);
 }
 .intro {
   font-size: clamp(16px, 1.33vw, 19px);
@@ -292,7 +292,7 @@ function jump(index: number) {
 }
 .join, .choices button {
   padding: 0 24px;
-  border-radius: 100px;
+  border-radius: 4px;
   border: 1px solid var(--ink);
 }
 .join, .choices button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
@@ -318,7 +318,7 @@ function jump(index: number) {
   border-top: 1px solid var(--rule);
 }
 .chapters button[aria-current] { color: var(--ink); font-weight: 700; }
-.chapters button span { color: var(--gold); margin-right: 8px; font-size: .85em; }
+.chapters button span { color: var(--accent); margin-right: 8px; font-size: .85em; }
 .chapters i {
   position: absolute;
   inset: -1px 0 auto;
