@@ -5,6 +5,8 @@ import StructuredData from '../components/StructuredData.vue'
 import SpecSheet from '../components/ui/SpecSheet.vue'
 import OrderTiers from '../components/ui/OrderTiers.vue'
 import ProductWaitlist from '../components/ui/ProductWaitlist.vue'
+import ProductStory from '../components/products/ProductStory.vue'
+import { isStory } from '../components/products/stories'
 import { applyPageMeta } from '../composables/usePageMeta'
 import { productColorClasses } from '../lib/productColors'
 import { buildWhatsAppLink, PRODUCT_MESSAGES } from '../lib/whatsapp'
@@ -19,6 +21,10 @@ const store = useProductsStore()
 
 const slug = computed(() => String(route.params.slug ?? ''))
 const product = computed(() => store.getProductById(slug.value))
+const story = computed(() => {
+  const id = product.value?.id
+  return isStory(id) ? id : undefined
+})
 
 const productMessage = computed(() => {
   if (!product.value) return ''
@@ -53,7 +59,8 @@ watch(
 <template>
   <div v-if="product && product.available && product.id !== 'coming-soon'">
     <StructuredData :additional-schema="productSchema" />
-      <section class="pt-32 pb-20 bg-trovara-green relative overflow-hidden">
+      <ProductStory v-if="story" :product="story" :waitlist="product.waitlist" />
+      <section v-else class="pt-32 pb-20 bg-trovara-green relative overflow-hidden">
         <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
         <div class="container-trovara relative z-10 max-w-3xl">
           <RouterLink
@@ -77,10 +84,11 @@ watch(
         </div>
       </section>
 
-      <section class="py-20 md:py-24 bg-white">
+      <section id="product-details" class="scroll-mt-20 py-20 md:py-24 bg-white">
         <div class="container-trovara grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-start">
           <div>
             <div
+              v-if="!story"
               class="rounded-3xl relative overflow-hidden mb-8"
               :class="product.image ? 'bg-trovara-dark' : ['flex items-center justify-center min-h-72', productColorClasses(product.id).headerBg]"
             >
@@ -102,7 +110,8 @@ watch(
               </span>
             </div>
 
-            <h2 class="text-3xl md:text-4xl font-black text-trovara-dark mb-5">About this product</h2>
+            <p v-if="story && product.availabilityNote" class="mb-4 text-sm font-bold text-trovara-green">{{ product.availabilityNote }}</p>
+            <h2 class="text-3xl md:text-4xl font-black text-trovara-dark mb-5">{{ story ? `About our ${product.name.toLowerCase()}` : 'About this product' }}</h2>
             <p class="text-gray-600 text-lg leading-relaxed mb-8">
               {{ product.description }}
             </p>
@@ -274,41 +283,41 @@ watch(
               Trovara Coconut - Processed
             </p>
             <h2 class="text-3xl md:text-4xl font-black text-trovara-dark mb-3">
-              Milk, chips &amp; oil
+              Flour, oil, milk &amp; chips
             </h2>
             <p class="text-gray-500 leading-relaxed">
-              After our first coconut harvest, we plan three farm-direct formats from the same mature fruit - coconut milk, toasted coconut chips, and cold-pressed coconut oil - for homes, chefs, and food manufacturers.
+              After our first harvest, we plan to turn mature coconuts into flour, cold-pressed oil, milk and toasted chips. The pulp left after pressing the milk goes into the flour.
             </p>
           </div>
-          <div class="grid sm:grid-cols-3 gap-5">
+          <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
             <div
               v-for="format in [
                 {
-                  icon: 'coconut-milk',
+                  name: 'Coconut Flour',
+                  tagline: 'Finely milled for baking.',
+                  body: 'We’ll dry and mill the pulp left after making coconut milk. The flour adds a gentle coconut flavour to cakes and pancakes.',
+                  image: '/images/products/trovara-harvest-coconut-flour.webp',
+                },
+                {
+                  name: 'Coconut Oil',
+                  tagline: 'Clear, kitchen-ready oil.',
+                  body: 'Oil pressed from our own mature coconuts for cooking and food service, with retail and bulk packs planned.',
+                  image: '/images/products/trovara-harvest-coconut-oil.jpg',
+                },
+                {
                   name: 'Coconut Milk',
-                  sku: 'TRV-COC-MILK',
                   tagline: 'Creamy, pour-ready.',
                   body: 'Pressed from mature Trovara coconut flesh for cooking, baking, and beverages - no synthetic thickeners planned.',
                   image: '/images/products/trovara-harvest-coconut-milk.jpg',
                 },
                 {
-                  icon: 'coconut-chips',
                   name: 'Coconut Chips',
-                  sku: 'TRV-COC-CHIPS',
                   tagline: 'Crunch from the farm.',
                   body: 'Lightly dried coconut slices for snacking, toppings, and trail mixes - traceable back to harvest lots.',
                   image: '/images/products/trovara-harvest-coconut-chips.jpg',
                 },
-                {
-                  icon: 'coconut-oil',
-                  name: 'Coconut Oil',
-                  sku: 'TRV-COC-OIL',
-                  tagline: 'Clear, kitchen-ready oil.',
-                  body: 'Oil pressed from our own mature coconuts for cooking and food service, with retail and bulk packs planned.',
-                  image: '/images/products/trovara-harvest-coconut-oil.jpg',
-                },
               ]"
-              :key="format.sku"
+              :key="format.name"
               class="rounded-3xl border border-trovara-earth/10 bg-white overflow-hidden flex flex-col shadow-xs"
             >
               <img
@@ -329,7 +338,7 @@ watch(
           </div>
           <div class="mt-8 flex flex-wrap gap-3">
             <RouterLink to="/contact?subject=waitlist" class="btn-gold">
-              Ask about milk, chips &amp; oil
+              Ask about coconut products
             </RouterLink>
             <RouterLink to="/wholesale" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border-2 border-trovara-earth/25 text-trovara-earth font-semibold text-sm hover:bg-white transition-all duration-200">
               Request wholesale forecast

@@ -8,14 +8,14 @@ export const useProductsStore = defineStore('products', {
         id: 'coconut',
         name: 'Coconut',
         category: 'coconut' as const,
-        tagline: 'Whole fruit, then milk, chips, and oil',
+        tagline: 'Whole fruit, then flour, oil, milk and chips',
         description:
-          'Our coconuts grow in tropical soil and are harvested at peak maturity for retail and processing. Whole mature fruit ships first; after harvest we plan farm-direct coconut milk, toasted coconut chips, and cold-pressed coconut oil for homes, chefs, and food manufacturers.',
+          'We’ll start with whole, mature coconuts from our palms in Ogun State. After the first harvest, we plan to make coconut flour, cold-pressed coconut oil, coconut milk and toasted chips for homes, chefs and food manufacturers.',
         benefits: [
           'Harvested at full maturity for retail and processing',
           'Regenerative soil and input plan',
           'Whole fruit SKU for trade and kitchens',
-          'Milk, chips, and oil planned after first harvest',
+          'Flour, oil, milk and chips planned after first harvest',
         ],
         icon: 'coconut',
         color: '#7B4F2E',
@@ -28,6 +28,7 @@ export const useProductsStore = defineStore('products', {
         specs: [
           { label: 'Fresh SKU', value: 'TRV-COC-PIECE · whole mature coconut' },
           { label: 'Processed SKUs', value: 'TRV-COC-MILK · TRV-COC-CHIPS · TRV-COC-OIL (planned)' },
+          { label: 'Coconut flour', value: 'Planned after harvest · pack sizes to be confirmed' },
           { label: 'Packaging', value: 'Mesh bags (25-50 kg) or custom bulk; retail packs for processed lines' },
           { label: 'Shelf life', value: '3-4 weeks at ambient; longer with cold chain; processed packs TBD' },
           { label: 'First harvest', value: 'June 2027 (forecast)' },

@@ -18,8 +18,13 @@ const products = [
   },
   {
     name: 'Coconut',
-    format: 'Mature whole fruit · milk, chips & oil planned after harvest',
+    format: 'Mature whole fruit for retail and processing',
     window: 'First harvest · Jun 2027',
+  },
+  {
+    name: 'Coconut Flour',
+    format: 'Finely milled coconut pulp · pack sizes to be confirmed',
+    window: 'Planned after coconut harvest',
   },
   {
     name: 'Coconut Milk',

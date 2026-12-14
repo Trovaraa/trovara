@@ -10,7 +10,7 @@ export function buildWhatsAppLink(message?: string): string {
 
 export const PRODUCT_MESSAGES: Record<'coconut' | 'plantain' | 'poultry' | 'eggs' | 'palm-oil', string> = {
   coconut:
-    "Hi Trovara Farm, I'd like to enquire about your coconut waitlist (whole fruit), and planned milk, chips, and oil after first harvest.",
+    "Hi Trovara Farm, I'd like to ask about the waitlist for whole coconuts and your plans for coconut flour, oil, milk and chips after harvest.",
   plantain:
     "Hi Trovara Farm, I'd like to enquire about your plantain waitlist (green and ripe fruit), and planned chips and flour after first harvest.",
   poultry:
