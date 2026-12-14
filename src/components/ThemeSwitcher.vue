@@ -1,37 +1,19 @@
 <script setup lang="ts">
 import { useTheme } from '../lib/theme'
 
-defineProps<{
-  /** Light icons for transparent hero navbar */
-  onDarkChrome?: boolean
-}>()
-
 const { isDark, setDark } = useTheme()
 </script>
 
 <template>
   <div
-    class="inline-flex shrink-0 rounded-full border"
-    :class="
-      onDarkChrome
-        ? 'border-white/25 bg-white/10'
-        : 'border-gray-200 bg-trovara-light dark:border-white/10 dark:bg-white/5'
-    "
+    class="inline-flex shrink-0 border-l border-(--tv-border) pl-2"
     role="group"
     aria-label="Color theme"
   >
     <button
       type="button"
-      class="grid h-11 w-11 place-items-center rounded-full transition-colors"
-      :class="
-        isDark
-          ? onDarkChrome
-            ? 'bg-white text-trovara-dark'
-            : 'bg-trovara-green text-white'
-          : onDarkChrome
-            ? 'text-white/70 hover:text-white'
-            : 'text-gray-500 hover:text-trovara-dark'
-      "
+      class="grid h-11 w-11 place-items-center transition-colors hover:text-(--tv-leaf)"
+      :class="isDark ? 'text-(--tv-ink) bg-(--tv-muted) rounded-full' : 'text-(--tv-note)'"
       :aria-pressed="isDark"
       aria-label="Dark mode"
       title="Dark mode"
@@ -47,16 +29,8 @@ const { isDark, setDark } = useTheme()
     </button>
     <button
       type="button"
-      class="grid h-11 w-11 place-items-center rounded-full transition-colors"
-      :class="
-        !isDark
-          ? onDarkChrome
-            ? 'bg-white text-trovara-dark'
-            : 'bg-trovara-green text-white'
-          : onDarkChrome
-            ? 'text-white/70 hover:text-white'
-            : 'text-gray-400 hover:text-trovara-dark'
-      "
+      class="grid h-11 w-11 place-items-center transition-colors hover:text-(--tv-leaf)"
+      :class="!isDark ? 'text-(--tv-ink) bg-(--tv-muted) rounded-full' : 'text-(--tv-note)'"
       :aria-pressed="!isDark"
       aria-label="Light mode"
       title="Light mode"

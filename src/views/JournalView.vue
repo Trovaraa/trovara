@@ -33,32 +33,15 @@ const gridPosts = computed(() =>
 
 <template>
   <div>
-    <section class="pt-32 pb-20 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10">
-        <div class="max-w-3xl">
-          <p class="section-subheading text-trovara-gold-300 mb-4">From the Field</p>
-          <h1 class="text-5xl md:text-6xl font-black text-white mb-6">
-            Stories, harvests,<br /> and what we are learning.
-          </h1>
-          <p class="text-white/70 text-lg leading-relaxed max-w-xl">
-            Field notes, recipes, and updates from Trovara Farm - honest stories from the people
-            growing your food.
-          </p>
-          <a
-            href="/feed.xml"
-            class="inline-flex items-center gap-2 mt-6 text-trovara-gold-300 hover:text-trovara-gold text-sm font-medium transition-colors"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 10.1V10.1Z"/>
-            </svg>
-            Subscribe via RSS
-          </a>
-        </div>
+    <header class="container-trovara pt-32 md:pt-40 pb-12 flex flex-wrap justify-between items-end gap-x-8 gap-y-4">
+      <div>
+        <h1 class="farm-title text-5xl md:text-7xl">Farm journal</h1>
+        <p class="mt-4 text-(--tv-note)">Field notes, recipes and news from our farm in Ogun State.</p>
       </div>
-    </section>
+      <a href="/feed.xml" class="farm-link">Subscribe via RSS</a>
+    </header>
 
-    <section v-if="featuredPosts.length && filtersAreClear" class="py-14 md:py-20 bg-white">
+    <section v-if="featuredPosts.length && filtersAreClear" class="pb-14 md:pb-20">
       <div class="container-trovara">
         <JournalStoryRail :posts="featuredPosts" />
       </div>
@@ -66,11 +49,7 @@ const gridPosts = computed(() =>
 
     <section class="py-16 md:py-24 bg-white" :class="featuredPosts.length && filtersAreClear ? 'border-t border-gray-100' : ''">
       <div class="container-trovara">
-        <SectionHeader
-          eyebrow="The archive"
-          :title="filtersAreClear ? 'More from the Trovara journal' : 'Stories that match'"
-          subtitle="Browse by subject, or use a tag when you are looking for something specific."
-        />
+        <SectionHeader :title="filtersAreClear ? 'More from the journal' : 'Filtered stories'" />
 
         <div class="mb-10 space-y-4">
           <div class="flex flex-wrap gap-2">
@@ -78,12 +57,9 @@ const gridPosts = computed(() =>
               v-for="category in categories"
               :key="category"
               type="button"
-              class="px-4 py-2 rounded-full border text-sm font-medium transition-colors"
-              :class="
-                selectedCategory === category
-                  ? 'bg-trovara-green text-white border-trovara-green'
-                  : 'bg-white text-trovara-green border-trovara-green/30 hover:border-trovara-green'
-              "
+              class="pr-4 py-3 text-sm hover:underline underline-offset-6"
+              :aria-pressed="selectedCategory === category"
+              :class="{ 'underline font-semibold': selectedCategory === category }"
               @click="selectedCategory = category"
             >
               {{ category }}

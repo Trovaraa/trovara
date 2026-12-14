@@ -64,26 +64,25 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div class="rounded-3xl bg-trovara-dark text-white p-5 sm:p-9 shadow-xs">
+  <div class="text-white">
     <div v-if="submitted" class="text-center py-4" role="status">
       <BrandIcon name="sprout" class="icon-on-dark w-14 h-14 mx-auto mb-4" />
       <h3 class="text-2xl font-black mb-2">You’re on the list.</h3>
       <p class="text-white/70 max-w-md mx-auto mb-5">
         We’ll contact you when {{ productName.toLowerCase() }} becomes available.
       </p>
-      <button type="button" class="text-sm font-bold text-trovara-gold-300 hover:text-white" @click="resetForm">
+      <button type="button" class="text-sm font-semibold text-white underline underline-offset-4" @click="resetForm">
         Add another name
       </button>
     </div>
 
     <div v-else>
-      <p class="text-xs font-black uppercase tracking-[0.2em] text-trovara-gold-300 mb-2">Availability waitlist</p>
-      <h3 class="text-2xl sm:text-3xl font-black mb-3">Join the {{ productName }} waitlist</h3>
+      <h2 class="font-display font-normal text-3xl sm:text-5xl tracking-tight mb-4">Join the {{ productName }} waitlist</h2>
       <p class="text-white/70 leading-relaxed mb-2">
         {{ availabilityNote }}
       </p>
-      <p class="text-sm text-white/55 mb-7">
-        This is not an order and no payment is required. Leave your name and best contact; we’ll reach out when supply opens.
+      <p class="text-sm text-white/80 mb-7">
+        We’ll contact you when supply opens. Joining is free and doesn’t place an order.
       </p>
 
       <form class="space-y-4" @submit.prevent="handleSubmit">
@@ -98,7 +97,7 @@ async function handleSubmit() {
               autocomplete="name"
               maxlength="120"
               required
-              class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-white placeholder:text-white/35 focus:outline-hidden focus:ring-2 focus:ring-trovara-gold-300"
+              class="w-full rounded-sm border border-white/45 bg-white/10 px-4 py-3 text-white placeholder:text-white/70 focus:outline-hidden focus:ring-2 focus:ring-trovara-gold-300"
               placeholder="Full name"
             />
           </div>
@@ -111,11 +110,11 @@ async function handleSubmit() {
               autocomplete="email"
               maxlength="254"
               required
-              class="w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-white placeholder:text-white/35 focus:outline-hidden focus:ring-2 focus:ring-trovara-gold-300"
+              class="w-full rounded-sm border border-white/45 bg-white/10 px-4 py-3 text-white placeholder:text-white/70 focus:outline-hidden focus:ring-2 focus:ring-trovara-gold-300"
               placeholder="you@email.com or +234…"
             />
           </div>
-          <button type="submit" class="btn-gold min-h-12 whitespace-nowrap disabled:opacity-60" :disabled="submitting">
+          <button type="submit" class="rounded-sm bg-[#fcf8ee] text-[#143b29] font-semibold px-6 min-h-13 hover:bg-[#e8efd9] whitespace-nowrap disabled:opacity-60" :disabled="submitting">
             {{ submitting ? 'Joining…' : 'Join waitlist' }}
           </button>
         </div>
@@ -125,12 +124,12 @@ async function handleSubmit() {
             v-model="form.consent"
             type="checkbox"
             required
-            class="mt-0.5 h-6 w-6 flex-shrink-0 rounded-sm border-white/30 bg-white/10 text-trovara-gold-300 focus:ring-trovara-gold-300"
+            class="mt-0.5 h-6 w-6 flex-shrink-0 rounded-sm border-white/30 bg-white/10 accent-trovara-green focus:ring-trovara-gold-300"
             :disabled="submitting"
           />
           <span>
             I agree that Trovara Farm may process my details to contact me about this product’s availability, as described in the
-            <RouterLink to="/privacy" class="font-semibold text-trovara-gold-300 underline underline-offset-2 hover:text-white">
+            <RouterLink to="/privacy" class="font-semibold text-white underline underline-offset-2 hover:text-white">
               Privacy Notice
             </RouterLink>.
           </span>

@@ -13,7 +13,7 @@ function phase(from: number, to: number) {
   return x * x * (3 - 2 * x)
 }
 const sealId = useId()
-const tray = computed(() => phase(1.1, 1.58))
+const tray = computed(() => phase(1, 1.48))
 
 // Each column fills from the bottom. Start the next wave just before the
 // previous one lands. Keep the half-crate toggle independent of the flight.
@@ -21,7 +21,7 @@ function flight(index: number) {
   const column = index % 5
   const row = Math.floor(index / 5)
   const delay = (5 - row) * .098 + column * .023
-  const t = phase(1.17 + delay, 1.4 + delay)
+  const t = phase(1.1 + delay, 1.33 + delay)
   const remaining = 1 - t
   return {
     opacity: Math.min(1, t * 6),
@@ -37,14 +37,14 @@ function flight(index: number) {
       <NestingHen v-if="!staticChapter || position < 2" :static-chapter="!!staticChapter && position > 0" :position="position" :replay="replay"
         @arrived="$emit('arrived')" @complete="$emit('complete')" />
       <div v-if="position > 1" class="tray" :style="{
-        opacity: phase(1.19, 1.35),
+        opacity: phase(1.1, 1.3),
         transform: `translateY(${(1 - tray) * 22}%) rotate(${-8 + tray * 15}deg) scale(${.65 + tray * .35})`,
       }">
         <div v-for="i in 30" :key="i" class="well">
           <div class="flight" :style="flight(i - 1)">
             <img class="packed" src="/images/products/story-egg.webp" alt=""
               :class="{ empty: choice === 1 && i <= 15 }"
-              :style="{ transitionDelay: `${(i % 5) * 38}ms` }">
+              :style="{ transitionDelay: `${(i % 5) * 16}ms` }">
           </div>
         </div>
       </div>
@@ -113,7 +113,7 @@ function flight(index: number) {
   height: 106%;
   margin-top: -6%;
   filter: drop-shadow(2px 5px 3px #4d230e88);
-  transition: opacity .32s, transform .45s cubic-bezier(.2,.8,.25,1.3);
+  transition: opacity .15s, transform .22s cubic-bezier(.2,.8,.25,1.3);
 }
 .well:nth-child(3n) .packed { filter: brightness(.91) drop-shadow(2px 5px 3px #4d230e88); }
 .well:nth-child(4n) .packed { filter: brightness(1.08) drop-shadow(2px 5px 3px #4d230e88); }

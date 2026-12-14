@@ -70,51 +70,24 @@ watch(
 <template>
   <div v-if="post">
     <StructuredData :additional-schema="articleSchema" />
-    <section class="pt-32 pb-16 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10 max-w-3xl">
-        <RouterLink
-          to="/journal"
-          class="inline-flex items-center gap-2 text-trovara-gold-300 hover:text-trovara-gold text-sm font-medium mb-8 transition-colors"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-          Back to journal
-        </RouterLink>
-
-        <div class="flex flex-wrap items-center gap-3 mb-6">
-          <span class="px-3 py-1 bg-white/10 text-trovara-gold-300 text-xs font-semibold rounded-full">
-            {{ post.category }}
-          </span>
-          <span class="text-white/50 text-sm">{{ formatPublishedDate(post.publishedAt) }}</span>
-          <span class="text-white/50 text-sm">·</span>
-          <span class="text-white/50 text-sm">{{ post.readTimeMinutes }} min read</span>
-        </div>
-
-        <h1 class="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
-          {{ post.title }}
-        </h1>
-        <p class="text-white/70 text-lg leading-relaxed">
-          {{ post.excerpt }}
-        </p>
-        <p class="text-white/50 text-sm mt-6">By {{ post.author }}</p>
+    <header class="container-trovara max-w-3xl pt-26 pb-10 md:pt-32 md:pb-14">
+      <RouterLink to="/journal/" class="farm-link mb-6">Back to journal</RouterLink>
+      <div class="flex flex-wrap items-center gap-3 mb-5 text-sm text-(--tv-note)">
+        <span>{{ post.category }}</span>
+        <span>{{ formatPublishedDate(post.publishedAt) }}</span>
+        <span>·</span>
+        <span>{{ post.readTimeMinutes }} min read</span>
       </div>
-    </section>
+      <h1 class="farm-title text-4xl md:text-6xl">{{ post.title }}</h1>
+      <p class="text-(--tv-note) text-lg leading-relaxed mt-6">{{ post.excerpt }}</p>
+      <p class="text-sm mt-5">By {{ post.author }}</p>
+    </header>
 
-    <div v-if="post.coverImage" class="bg-white pb-2 md:pb-0">
-      <div class="container-trovara max-w-4xl">
-        <div class="relative -mt-8 md:-mt-12 rounded-2xl overflow-hidden shadow-lg aspect-video">
-          <img
-            :src="post.coverImage"
-            :alt="post.title"
-            class="w-full h-full object-cover"
-          />
-        </div>
-      </div>
+    <div v-if="post.coverImage" class="container-trovara max-w-4xl">
+      <img :src="post.coverImage" :alt="post.title" class="w-full aspect-video object-cover" />
     </div>
 
-    <article class="py-12 md:py-16 bg-white">
+    <article class="py-12 md:py-16">
       <div class="container-trovara max-w-3xl">
         <JournalNarration v-if="post.narrationRevision" :slug="post.slug" :revision="post.narrationRevision" />
         <div class="journal-content" v-html="post.html" />

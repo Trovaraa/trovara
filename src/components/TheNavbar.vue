@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import TrovaraLogo from './brand/TrovaraLogo.vue'
 import ThemeSwitcher from './ThemeSwitcher.vue'
@@ -9,7 +9,6 @@ import { SHOP_ACCOUNT_URL } from '../lib/shop-account'
 
 const route = useRoute()
 const mobileMenuOpen = ref(false)
-const scrolled = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const mobileMenu = ref<HTMLElement | null>(null)
 const moreMenu = ref<HTMLDetailsElement | null>(null)
@@ -18,15 +17,15 @@ const { isDark } = useTheme()
 const chatUrl = buildWhatsAppLink("Hi Trovara, I'd like help finding the right product or service.")
 
 const primaryLinks = [
-  { label: 'Shop', href: SHOP_ACCOUNT_URL },
+  { label: 'Products', to: '/products/' },
   { label: 'Wholesale', to: '/wholesale/' },
   { label: 'Services', to: '/services/' },
-  { label: 'Journals', to: '/journal/' },
+  { label: 'Journal', to: '/journal/' },
   { label: 'Chat', href: chatUrl, ariaLabel: 'Chat on WhatsApp' },
+  { label: 'Shop', href: SHOP_ACCOUNT_URL },
 ]
 
 const moreLinks = [
-  { label: 'Products', to: '/products/' },
   { label: 'The Farm', to: '/farm/' },
   { label: 'Our Story', to: '/about/' },
   { label: 'Moments', to: '/moments/' },
@@ -35,19 +34,6 @@ const moreLinks = [
   { label: 'Food survey', to: '/survey/' },
   { label: 'Contact', to: '/contact/' },
 ]
-
-const isHome = computed(() => route.name === 'home')
-/** Transparent hero chrome (white type / light logo). */
-const overHero = computed(() => isHome.value && !scrolled.value)
-/** Solid bar: light logo on dark theme, dark logo on light theme. */
-const logoTone = computed(() => {
-  if (overHero.value) return 'light'
-  return isDark.value ? 'light' : 'dark'
-})
-
-function handleScroll() {
-  scrolled.value = window.scrollY > 20
-}
 
 function closeMobileMenu() {
   mobileMenuOpen.value = false
@@ -142,62 +128,42 @@ watch(mobileMenuOpen, (open) => {
 })
 
 onMounted(() => {
-  handleScroll()
-  window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('keydown', onKeydown)
   window.addEventListener('resize', onResize)
 })
 onUnmounted(() => {
   document.body.style.overflow = ''
-  window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('keydown', onKeydown)
   window.removeEventListener('resize', onResize)
 })
 </script>
 
 <template>
-  <header
-    :class="[
-      'fixed top-0 inset-x-0 z-50 transition-all duration-300',
-      overHero
-        ? 'bg-transparent'
-        : 'bg-white/95 backdrop-blur-xs shadow-xs dark:border-b dark:border-white/5',
-    ]"
-  >
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-(--tv-border) bg-(--tv-canvas)">
     <nav class="container-trovara" aria-label="Primary navigation">
       <div class="flex items-center justify-between h-16 md:h-18">
 
         <!-- Logo -->
         <RouterLink to="/" class="flex items-center gap-2.5 group" @click="onNavClick('/')">
-          <TrovaraLogo :tone="logoTone" compact />
+          <TrovaraLogo :tone="isDark ? 'light' : 'dark'" compact />
         </RouterLink>
 
         <!-- Desktop navigation -->
-        <div class="hidden xl:flex items-center gap-0.5">
+        <div class="hidden xl:flex items-center gap-1">
           <template v-for="link in primaryLinks" :key="link.label">
             <a
               v-if="link.href"
               :href="link.href"
               :aria-label="link.ariaLabel"
-              class="px-3 py-2 rounded-full text-sm font-semibold transition-colors"
-              :class="link.href === SHOP_ACCOUNT_URL
-                ? 'bg-trovara-gold text-[#101914] hover:bg-trovara-gold-300'
-                : overHero
-                  ? 'text-white/90 hover:text-white hover:bg-white/10'
-                  : 'text-trovara-dark hover:text-white! hover:bg-trovara-green!'"
+              class="px-3 py-2 text-sm font-medium underline-offset-6 hover:underline"
             >
               {{ link.label }}
             </a>
             <RouterLink
               v-else-if="link.to"
               :to="link.to"
-              class="px-3 py-2 rounded-full text-sm font-semibold transition-colors"
-              :class="[
-                overHero
-                  ? 'text-white/90 hover:text-white hover:bg-white/10'
-                  : 'text-trovara-dark hover:text-white! hover:bg-trovara-green!',
-                navLinkActive(link.to) && (overHero ? 'text-white! bg-white/20!' : 'text-white! bg-trovara-green!'),
-              ]"
+              class="px-3 py-2 text-sm font-medium underline-offset-6 hover:underline"
+              :class="{ underline: navLinkActive(link.to) }"
               @click="onNavClick(link.to)"
             >
               {{ link.label }}
@@ -205,8 +171,7 @@ onUnmounted(() => {
           </template>
           <details ref="moreMenu" class="group relative" @focusout="onMoreFocusOut" @keydown.esc.stop.prevent="onMoreEscape">
             <summary
-              class="inline-flex list-none cursor-pointer items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold transition-colors [&::-webkit-details-marker]:hidden"
-              :class="overHero ? 'text-white/90 hover:text-white hover:bg-white/10' : 'text-trovara-dark hover:text-white! hover:bg-trovara-green!'"
+              class="inline-flex min-h-11 list-none cursor-pointer items-center gap-1 px-3 py-2 text-sm font-medium underline-offset-6 hover:underline [&::-webkit-details-marker]:hidden"
             >
               More
               <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -226,18 +191,17 @@ onUnmounted(() => {
               </li>
             </ul>
           </details>
-          <ThemeSwitcher class="ml-2" :on-dark-chrome="overHero" />
+          <ThemeSwitcher class="ml-2" />
         </div>
 
         <!-- Mobile controls -->
         <div class="xl:hidden flex items-center gap-1">
-          <a :href="SHOP_ACCOUNT_URL" class="inline-flex min-h-11 items-center rounded-full bg-trovara-gold px-4 text-sm font-bold text-[#101914] hover:bg-trovara-gold-300">
+          <a :href="SHOP_ACCOUNT_URL" class="inline-flex min-h-11 items-center px-3 text-sm font-semibold underline underline-offset-4">
             Shop
           </a>
           <button
             ref="menuButton"
             class="grid min-h-11 min-w-11 place-items-center rounded-lg transition-colors"
-            :class="overHero ? 'text-white hover:bg-white/10' : 'text-trovara-dark hover:bg-trovara-light'"
             @click="mobileMenuOpen = !mobileMenuOpen"
             :aria-label="mobileMenuOpen ? 'Close menu' : 'Open menu'"
             :aria-expanded="mobileMenuOpen"

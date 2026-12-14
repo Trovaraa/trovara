@@ -1,100 +1,75 @@
 <script setup lang="ts">
 import SectionHeader from '../components/ui/SectionHeader.vue'
 import InfographicFigure from '../components/ui/InfographicFigure.vue'
-import BrandIcon from '../components/brand/BrandIcon.vue'
+import ProduceImage from '../components/products/ProduceImage.vue'
 
 const operations = [
   {
-    icon: 'coconut',
+    id: 'coconut',
+    link: 'Inside a coconut',
     title: 'Coconut Plantation',
-    desc: 'Our coconut trees grow in well-draining tropical soil. We intercrop and enrich soil organically to build yield and quality with no synthetic chemicals. First harvest is forecast for June 2027.',
-    highlights: ['Organic soil management', 'No synthetic pesticides', 'Grown for peak-maturity harvest', 'Multi-use processing planned'],
+    desc: 'Our coconut trees grow in well-draining tropical soil. We grow other crops between the palms and add organic matter to the soil. We expect to pick the first mature coconuts in June 2027.',
   },
   {
-    icon: 'plantain',
+    id: 'plantain',
+    link: 'Green or ripe plantain?',
     title: 'Plantain Plantation',
-    desc: 'Our plantain cultivation follows strict agronomic practices across fertile tropical soil. Unlike regular bananas, plantains are a cooking staple - starchier, heartier, and harvested at different stages for different uses. We are establishing green and ripe fruit supply, with dried chips and flour planned after first harvest (forecast March 2027).',
-    highlights: ['Green and ripe harvest stages planned', 'Zero synthetic chemicals or artificial ripening', 'Chips and plantain flour planned post-harvest', 'Export-grade standards for regional and global markets'],
+    desc: 'We’ll cut some bunches while they’re green for cooking and milling. Others will ripen for dodo. We expect our first plantain harvest in March 2027.',
   },
   {
-    icon: 'palm',
+    id: 'palm-oil',
+    link: 'From palm fruit to oil',
     title: 'Oil Palm',
-    desc: 'Oil palm is part of the same regenerative system as our tropical crops. Fruit will be processed into traceable palm oil for retail and food-service formats, with first harvest forecast for December 2026.',
-    highlights: ['Grown within the regenerative farm plan', 'First harvest forecast December 2026', 'Retail and bulk formats planned', 'Traceable harvest and processing'],
+    desc: 'We’ll press the fruit into red palm oil for homes and commercial kitchens. We plan to trace each batch back to its harvest, starting with the first crop forecast for December 2026.',
   },
   {
-    icon: 'poultry',
+    id: 'poultry',
+    link: 'See the chickens',
     title: 'Pasture-raised Poultry',
-    desc: 'Our poultry plan puts animal welfare first: open pasture, grass-and-grain feeding, clean water, and no growth hormones. Chicken and eggs will open for sale only after production readiness is confirmed.',
-    highlights: ['Grass-fed and pasture-raised', 'Rotational open pasture', 'No growth hormones in the planned standard', 'Waitlist before first supply'],
+    desc: 'We rotate our birds across grass paddocks and provide grain and clean water. We’ll confirm when the first dressed chickens and crates of eggs are ready.',
   },
 ]
 
 const practices = [
-  { icon: 'cycle', title: 'Zero Waste Policy', desc: 'Every byproduct is reused. Husks become mulch. Droppings become fertilizer. Nothing is wasted on a Trovara farm.' },
-  { icon: 'water', title: 'Smart Water Use', desc: 'We irrigate with rain-fed and natural water systems where we can, and we keep water use as low as the crops allow.' },
-  { icon: 'sprout', title: 'Soil Health First', desc: 'Healthy soil grows healthy food. We put time into organic soil management and do not strip the land.' },
-  { icon: 'community', title: 'Community Farming', desc: 'We hire local farm workers and share skills so nearby households earn from the same land we farm.' },
+  { title: 'Reusing by-products', desc: 'We use coconut husks as mulch and turn poultry manure into fertiliser.' },
+  { title: 'Smart Water Use', desc: 'Rainfall guides how much extra water the crops need.' },
+  { title: 'Soil Health First', desc: 'We add organic matter to the soil and let the pasture recover between grazing periods.' },
+  { title: 'Community Farming', desc: 'We hire locally and share the skills needed to grow crops and care for poultry.' },
 ]
 </script>
 
 <template>
   <div>
 
-    <!-- Hero -->
-    <section class="pt-32 pb-20 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10">
-        <div class="max-w-3xl">
-          <p class="section-subheading text-trovara-gold-300 mb-4">Behind the brand</p>
-          <h1 class="text-5xl md:text-6xl font-black text-white mb-6">
-            How we farm<br /> in Ogun State.
-          </h1>
-          <p class="text-white/70 text-lg leading-relaxed max-w-xl">
-            Trovara Farm is a regenerative production site where crop, poultry, and soil practices
-            are chosen for lasting land health, animal welfare, and reliable food for people.
-          </p>
-        </div>
-      </div>
-    </section>
+    <header class="page-intro">
+      <h1>How we farm<br />in Ogun State</h1>
+      <p>
+        We grow three crops and raise poultry. What we do in one part of the farm affects the rest,
+        from the way we move hens across grass to how we use coconut husks as mulch.
+      </p>
+    </header>
 
-    <!-- Operations -->
-    <section class="py-20 md:py-28 bg-white">
+    <section class="pb-16">
       <div class="container-trovara">
-        <SectionHeader
-          eyebrow="Farm operations"
-          title="How we grow what we grow"
-          subtitle="Each product line has its own plot and process, set up for quality and soil care."
-          center
-        />
-        <div class="space-y-16">
+        <h2 class="sr-only">Crops and poultry</h2>
+        <div>
           <div
             v-for="(op, i) in operations"
             :key="op.title"
             :class="[
-              'grid md:grid-cols-2 gap-10 lg:gap-16 items-center',
+              'grid md:grid-cols-2 gap-8 lg:gap-16 items-center border-t border-(--tv-border) py-12',
               i % 2 !== 0 ? 'md:[&>*:first-child]:order-2' : '',
             ]"
           >
-            <!-- Visual -->
-            <div class="bg-trovara-light rounded-3xl p-16 flex items-center justify-center">
-              <BrandIcon :name="op.icon" :title="op.title" class="w-32 h-32" />
-            </div>
+            <ProduceImage :id="op.id" :eager="i === 0" class="w-4/5 max-w-108 mx-auto" />
 
-            <!-- Content -->
             <div>
-              <h3 class="text-3xl font-black text-trovara-dark mb-4">{{ op.title }}</h3>
+              <h3 class="farm-title text-4xl mb-4">{{ op.title }}</h3>
               <p class="text-gray-500 leading-relaxed mb-6">{{ op.desc }}</p>
-              <ul class="space-y-3">
-                <li
-                  v-for="h in op.highlights"
-                  :key="h"
-                  class="flex items-center gap-3 text-trovara-dark text-sm font-medium"
-                >
-                  <span class="w-5 h-5 rounded-full bg-trovara-green/10 text-trovara-green flex items-center justify-center text-xs font-black">✓</span>
-                  {{ h }}
-                </li>
-              </ul>
+              <div class="flex flex-wrap gap-x-6">
+                <RouterLink :to="`/products/${op.id}/`" class="farm-link">{{ op.link }}</RouterLink>
+                <RouterLink v-if="op.id === 'poultry'" to="/products/eggs/" class="farm-link">See the eggs</RouterLink>
+              </div>
             </div>
           </div>
         </div>
@@ -102,24 +77,16 @@ const practices = [
     </section>
 
     <!-- Sustainable Practices -->
-    <section class="py-20 md:py-28 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10">
-        <SectionHeader
-          eyebrow="Sustainability"
-          title="Farming that keeps the land usable."
-          subtitle="We choose practices that protect soil and water while still producing food people want to buy."
-          light
-          center
-        />
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <section class="py-16 bg-[#143b29] text-white">
+      <div class="container-trovara">
+        <h2 class="text-4xl font-display font-normal mb-10">Caring for the land</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div
             v-for="practice in practices"
             :key="practice.title"
-            class="bg-white/10 backdrop-blur-xs border border-white/10 rounded-2xl p-6 text-white hover:bg-white/20 transition-all duration-300"
+            class="border-t border-white/30 pt-5"
           >
-            <BrandIcon :name="practice.icon" class="w-12 h-12 mb-4 icon-on-dark" />
-            <h4 class="font-bold text-lg mb-2">{{ practice.title }}</h4>
+            <h3 class="font-medium text-lg mb-2">{{ practice.title }}</h3>
             <p class="text-white/70 text-sm leading-relaxed">{{ practice.desc }}</p>
           </div>
         </div>
@@ -130,9 +97,9 @@ const practices = [
     <section class="py-20 md:py-28 bg-white">
       <div class="container-trovara">
         <SectionHeader
-          eyebrow="The Master Plan"
-          title="A 24-acre regenerative ecosystem."
-          subtitle="Our land is designed as one integrated system - agriculture, processing, hospitality, and clean infrastructure working together, with the industrial spine placed downwind of the guest and residential zones."
+          eyebrow="Land use"
+          title="Our 24-acre farm plan"
+          subtitle="The plan shows where crops, poultry and processing fit on the land. It places processing downwind of the residential and visitor areas."
           center
         />
         <div class="max-w-5xl mx-auto">
@@ -153,26 +120,9 @@ const practices = [
           <SectionHeader
             eyebrow="What's next"
             title="The farm keeps growing."
-            subtitle="Next steps on our roadmap include more crop varieties, on-farm processing, and export logistics once local supply is steady."
+            subtitle="We plan to add more crops and process food on the farm. Once local supply is steady, we’ll look at export routes."
             center
           />
-          <div class="grid grid-cols-3 gap-4 mb-10">
-            <div class="bg-white rounded-2xl p-6 shadow-xs text-center">
-              <BrandIcon name="land" class="w-10 h-10 mx-auto mb-3" />
-              <div class="font-bold text-trovara-dark text-sm">New crops</div>
-              <div class="text-gray-400 text-xs mt-1">More varieties</div>
-            </div>
-            <div class="bg-white rounded-2xl p-6 shadow-xs text-center">
-              <BrandIcon name="factory" class="w-10 h-10 mx-auto mb-3" />
-              <div class="font-bold text-trovara-dark text-sm">Processing</div>
-              <div class="text-gray-400 text-xs mt-1">Value-added products</div>
-            </div>
-            <div class="bg-white rounded-2xl p-6 shadow-xs text-center">
-              <BrandIcon name="plane" class="w-10 h-10 mx-auto mb-3" />
-              <div class="font-bold text-trovara-dark text-sm">Export</div>
-              <div class="text-gray-400 text-xs mt-1">Regional and overseas buyers</div>
-            </div>
-          </div>
           <RouterLink to="/contact" class="btn-primary px-8 py-4 text-base">
             Partner with us
           </RouterLink>

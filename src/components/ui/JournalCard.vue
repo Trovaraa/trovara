@@ -7,7 +7,7 @@ defineProps<{ post: JournalPost }>()
 </script>
 
 <template>
-  <article class="card group h-full flex flex-col overflow-hidden">
+  <article class="group h-full flex flex-col overflow-hidden">
     <RouterLink :to="`/journal/${post.slug}`" class="flex flex-col h-full">
       <div class="relative aspect-16/10 overflow-hidden bg-trovara-light">
         <img
@@ -23,19 +23,17 @@ defineProps<{ post: JournalPost }>()
         >
           <BrandIcon name="sprout" class="w-20 h-20" />
         </div>
-        <span class="absolute top-4 left-4 px-2.5 py-1 bg-white/95 backdrop-blur-xs text-trovara-green text-xs font-semibold rounded-full shadow-xs">
-          {{ post.category }}
-        </span>
       </div>
 
-      <div class="px-6 py-5 flex flex-col flex-1">
-        <h3 class="text-lg font-bold text-trovara-dark mb-2 group-hover:text-trovara-green transition-colors line-clamp-2">
+      <div class="py-5 flex flex-col flex-1">
+        <p class="farm-label mb-3">{{ post.category }}</p>
+        <h3 class="farm-title text-3xl mb-3 group-hover:text-trovara-green transition-colors line-clamp-2">
           {{ post.title }}
         </h3>
         <p class="text-sm text-gray-500 leading-relaxed line-clamp-3 flex-1">
           {{ post.excerpt }}
         </p>
-        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-(--tv-note)">
           <span>{{ formatPublishedDate(post.publishedAt) }}</span>
           <span>{{ post.readTimeMinutes }} min read</span>
         </div>

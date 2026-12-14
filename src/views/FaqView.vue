@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { buildWhatsAppLink } from '../lib/whatsapp'
-import BrandIcon from '../components/brand/BrandIcon.vue'
 
 interface FaqItem {
   q: string
@@ -10,14 +9,12 @@ interface FaqItem {
 
 interface FaqGroup {
   category: string
-  icon: string
   items: FaqItem[]
 }
 
 const faqs: FaqGroup[] = [
   {
     category: 'Products & Quality',
-    icon: 'natural',
     items: [
       {
         q: 'Are your products organic?',
@@ -39,7 +36,6 @@ const faqs: FaqGroup[] = [
   },
   {
     category: 'Orders & Pricing',
-    icon: 'package',
     items: [
       {
         q: 'What is your minimum order quantity (MOQ)?',
@@ -61,7 +57,6 @@ const faqs: FaqGroup[] = [
   },
   {
     category: 'Shipping & Logistics',
-    icon: 'plane',
     items: [
       {
         q: 'Where do you deliver?',
@@ -83,7 +78,6 @@ const faqs: FaqGroup[] = [
   },
   {
     category: 'Farm Services',
-    icon: 'land',
     items: [
       {
         q: 'Can you help me start my own farm?',
@@ -109,7 +103,6 @@ const faqs: FaqGroup[] = [
   },
   {
     category: 'Visiting & Partnerships',
-    icon: 'trust',
     items: [
       {
         q: 'Can I visit Trovara Farm?',
@@ -150,45 +143,32 @@ function itemKey(category: string, i: number) {
 <template>
   <div>
 
-    <section class="pt-32 pb-20 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10 text-center max-w-3xl mx-auto">
-        <p class="section-subheading text-trovara-gold-300 mb-4">Frequently Asked Questions</p>
-        <h1 class="text-5xl md:text-6xl font-black text-white mb-6">
-          Everything you wanted to know.
-        </h1>
-        <p class="text-white/70 text-lg leading-relaxed">
-          Answers to the questions we hear most often. If you don't see yours, reach out
-          - we'll get back to you within a business day.
-        </p>
-      </div>
-    </section>
+    <header class="page-intro">
+      <h1>Common questions</h1>
+      <p>Read about our farm, products and deliveries. If we’ve missed your question, get in touch and we’ll reply within one business day.</p>
+    </header>
 
-    <section class="py-20 md:py-28 bg-trovara-cream">
+    <section class="pb-16">
       <div class="container-trovara max-w-4xl">
         <div v-for="group in faqs" :key="group.category" class="mb-12 last:mb-0">
           <div class="flex items-center gap-3 mb-6">
-            <div class="w-12 h-12 rounded-2xl bg-white shadow-xs flex items-center justify-center p-2">
-              <BrandIcon :name="group.icon" class="w-full h-full" />
-            </div>
-            <h2 class="text-2xl md:text-3xl font-black text-trovara-dark">{{ group.category }}</h2>
+            <h2 class="farm-title text-3xl md:text-4xl">{{ group.category }}</h2>
           </div>
 
           <div class="space-y-3">
             <div
               v-for="(item, i) in group.items"
               :key="itemKey(group.category, i)"
-              class="bg-white rounded-2xl shadow-xs overflow-hidden transition-all duration-200"
-              :class="openItems.has(itemKey(group.category, i)) ? 'shadow-md' : ''"
+              class="border-t border-(--tv-border)"
             >
               <button
                 @click="toggle(itemKey(group.category, i))"
-                class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-trovara-light/50 transition-colors"
+                class="w-full py-4 flex items-center justify-between gap-4 text-left hover:bg-trovara-light/50 transition-colors"
                 :aria-expanded="openItems.has(itemKey(group.category, i))"
               >
                 <span class="font-bold text-trovara-dark">{{ item.q }}</span>
                 <span
-                  class="flex-shrink-0 w-8 h-8 rounded-full bg-trovara-green/10 text-trovara-green flex items-center justify-center transition-transform duration-200"
+                  class="flex-shrink-0 w-8 h-8 text-trovara-green flex items-center justify-center transition-transform duration-200"
                   :class="openItems.has(itemKey(group.category, i)) ? 'rotate-45' : ''"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -207,7 +187,7 @@ function itemKey(category: string, i: number) {
               >
                 <div
                   v-if="openItems.has(itemKey(group.category, i))"
-                  class="px-6 pb-5 pt-1"
+                  class="pb-5 pt-1"
                 >
                   <p class="text-gray-600 leading-relaxed">{{ item.a }}</p>
                 </div>
@@ -218,10 +198,9 @@ function itemKey(category: string, i: number) {
       </div>
     </section>
 
-    <section class="py-20 bg-trovara-dark text-white text-center">
+    <section class="py-20 bg-[#143b29] text-white text-center">
       <div class="container-trovara max-w-2xl mx-auto">
-        <BrandIcon name="chat" class="w-16 h-16 mx-auto mb-6 icon-on-dark" />
-        <h2 class="text-3xl md:text-4xl font-black mb-4">
+        <h2 class="text-3xl md:text-4xl font-display font-normal mb-4">
           Still have questions?
         </h2>
         <p class="text-white/60 text-lg mb-10 leading-relaxed">
@@ -229,14 +208,14 @@ function itemKey(category: string, i: number) {
           or send us a quick message on WhatsApp.
         </p>
         <div class="flex flex-wrap gap-4 justify-center">
-          <RouterLink to="/contact" class="btn-gold text-base px-8 py-4">
+          <RouterLink to="/contact" class="rounded-sm bg-[#fcf8ee] text-[#143b29] font-semibold px-8 py-4">
             Contact Us
           </RouterLink>
           <a
             :href="faqWhatsAppLink"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-8 py-4 rounded-lg border-2 border-white/30 text-white font-semibold hover:bg-white/10 transition-all duration-200 text-base"
+            class="inline-flex items-center gap-2 px-8 py-4 rounded-sm border border-white/60 text-white font-semibold hover:bg-white/10 transition-all duration-200 text-base"
           >
             Chat on WhatsApp
           </a>

@@ -8,18 +8,16 @@ defineProps<{
 </script>
 
 <template>
-  <div class="rounded-2xl border border-gray-100 bg-white overflow-hidden shadow-xs">
-    <div v-if="title" class="px-5 py-4 bg-trovara-cream/60 border-b border-gray-100">
-      <h4 class="text-sm font-bold uppercase tracking-widest text-trovara-green">{{ title }}</h4>
-    </div>
-    <dl class="divide-y divide-gray-50">
+  <div>
+    <h2 v-if="title" class="farm-title text-3xl mb-5">{{ title }}</h2>
+    <dl class="border-y border-(--tv-border) divide-y divide-(--tv-border)">
       <div
         v-for="row in specs"
         :key="row.label"
-        class="grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-1 sm:gap-4 px-5 py-3.5"
+        class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-4 py-3.5"
       >
-        <dt class="text-xs font-bold uppercase tracking-wide text-gray-400">{{ row.label }}</dt>
-        <dd class="text-sm text-trovara-dark font-medium">{{ row.value }}</dd>
+        <dt class="text-sm font-semibold">{{ row.label }}</dt>
+        <dd class="text-sm leading-6 text-(--tv-note) wrap-anywhere">{{ row.value }}</dd>
       </div>
     </dl>
   </div>

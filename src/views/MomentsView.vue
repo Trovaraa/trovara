@@ -193,16 +193,10 @@ onMounted(() => {
 
 <template>
   <div class="moments-view">
-    <section class="moments-hero">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container moments-hero-inner">
-        <p class="moments-eyebrow">Gallery</p>
-        <h1 class="moments-title">Moments</h1>
-        <p class="moments-subtitle">
-          Photos and videos from our farm community: harvest days, daily work, and the people behind Trovara.
-        </p>
-      </div>
-    </section>
+    <header class="page-intro order-1">
+      <h1>Farm moments</h1>
+      <p>Photos and videos from the people who plant, tend and harvest our crops.</p>
+    </header>
 
     <!-- Upload Form -->
     <section class="upload-section">
@@ -388,53 +382,13 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: linear-gradient(180deg, #f9faf8 0%, #ffffff 40%);
+  background: var(--tv-canvas);
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
-}
-
-.moments-hero {
-  order: 1;
-  position: relative;
-  overflow: hidden;
-  padding: 8rem 0 4rem;
-  background: #2f6b3b;
-  text-align: center;
-}
-
-.moments-hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 48rem;
-}
-
-.moments-eyebrow {
-  margin: 0 0 1rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #e8c46a;
-}
-
-.moments-title {
-  margin: 0 0 1.5rem;
-  font-size: clamp(2.75rem, 6vw, 3.75rem);
-  font-weight: 900;
-  line-height: 1.1;
-  color: #ffffff;
-}
-
-.moments-subtitle {
-  margin: 0 auto;
-  max-width: 40rem;
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: rgb(255 255 255 / 0.72);
 }
 
 /* Upload Section */
@@ -680,9 +634,10 @@ onMounted(() => {
 
 .gallery-group-title {
   margin: 0 0 1rem;
-  color: #2f6b3b;
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
-  font-weight: 800;
+  color: var(--tv-ink);
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  font-family: var(--font-display);
+  font-weight: normal;
 }
 
 @media (max-width: 768px) {
@@ -692,16 +647,7 @@ onMounted(() => {
 }
 
 .moment-card {
-  background: white;
-  border: 1px solid #e2e9df;
-  border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.moment-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
 }
 
 .moment-media-wrapper {
@@ -770,20 +716,6 @@ onMounted(() => {
 @media (max-width: 639px) {
   .container {
     padding-inline: 1rem;
-  }
-
-  .moments-hero {
-    padding: 6.75rem 0 3rem;
-  }
-
-  .moments-title {
-    margin-bottom: 1rem;
-    font-size: 2.5rem;
-  }
-
-  .moments-subtitle {
-    font-size: 1rem;
-    line-height: 1.6;
   }
 
   .upload-section {

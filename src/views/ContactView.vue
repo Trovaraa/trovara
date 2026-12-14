@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import SectionHeader from '../components/ui/SectionHeader.vue'
 import { submitContactForm } from '../lib/contact'
 import { MARKETING_LEAD_CONSENT_VERSION } from '../lib/marketing-lead-consent'
 import { CONTACT_EMAILS } from '../lib/contact-emails'
@@ -153,11 +152,10 @@ async function handleSubmit() {
 }
 
 const contactInfo = [
-  { icon: 'pin', label: 'Location', value: 'Trovara Farm, Abeokuta.' },
-  { icon: 'phone', label: 'Phone', value: '+234 803 135 0724', href: 'tel:+2348031350724' },
-  { icon: 'mail', label: 'General', value: CONTACT_EMAILS.hello, href: `mailto:${CONTACT_EMAILS.hello}` },
-  { icon: 'mail', label: 'Finance', value: CONTACT_EMAILS.finance, href: `mailto:${CONTACT_EMAILS.finance}` },
-  { icon: 'clock', label: 'Response', value: 'Within 24 business hours' },
+  { label: 'Location', value: 'Trovara Farm, Abeokuta.' },
+  { label: 'Phone', value: '+234 803 135 0724', href: 'tel:+2348031350724' },
+  { label: 'General', value: CONTACT_EMAILS.hello, href: `mailto:${CONTACT_EMAILS.hello}` },
+  { label: 'Finance', value: CONTACT_EMAILS.finance, href: `mailto:${CONTACT_EMAILS.finance}` },
 ]
 </script>
 
@@ -165,77 +163,52 @@ const contactInfo = [
   <div>
 
     <!-- Hero -->
-    <section class="pt-28 pb-14 sm:pt-32 sm:pb-20 bg-trovara-green relative overflow-hidden">
-      <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
-      <div class="container-trovara relative z-10 text-center max-w-3xl mx-auto">
-        <p class="section-subheading text-trovara-gold-300 mb-4">Contact</p>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
-          Talk to the farm team.
-        </h1>
-        <p class="text-white/70 text-lg leading-relaxed">
-          Buyers, distributors, investors, and curious visitors are all welcome. Send a note and we will reply within one business day.
-        </p>
-      </div>
-    </section>
+    <header class="page-intro">
+      <h1>Contact the farm</h1>
+      <p>Ask us about a harvest, a wholesale order or a visit. We’ll reply within 24 business hours.</p>
+    </header>
 
     <!-- Contact Section -->
-    <section class="py-14 sm:py-20 md:py-28 bg-trovara-cream">
+    <section class="pb-20">
       <div class="container-trovara">
         <div class="grid md:grid-cols-5 gap-12 lg:gap-16">
 
           <!-- Contact Info -->
           <div class="md:col-span-2">
-            <SectionHeader
-              eyebrow="Reach Us"
-              title="Contact Information"
-            />
+            <h2 class="farm-title text-3xl mb-7">Get in touch</h2>
             <div class="space-y-6">
-              <div
-                v-for="info in contactInfo"
-                :key="info.label"
-                class="flex items-start gap-4"
-              >
-                <div class="w-10 h-10 rounded-xl bg-trovara-green/10 flex items-center justify-center flex-shrink-0 p-2">
-                  <BrandIcon :name="info.icon" class="w-full h-full" />
-                </div>
-                <div>
-                  <div class="text-xs font-bold uppercase tracking-widest text-trovara-green mb-0.5">
-                    {{ info.label }}
-                  </div>
-                  <a
-                    v-if="'href' in info"
-                    class="text-trovara-dark font-medium hover:text-trovara-green hover:underline"
-                    :href="info.href"
-                  >{{ info.value }}</a>
-                  <div v-else class="text-trovara-dark font-medium">{{ info.value }}</div>
-                </div>
+              <div v-for="info in contactInfo" :key="info.label">
+                <div class="farm-label mb-1">{{ info.label }}</div>
+                <a
+                  v-if="'href' in info"
+                  class="font-medium hover:underline"
+                  :href="info.href"
+                >{{ info.value }}</a>
+                <div v-else class="font-medium">{{ info.value }}</div>
               </div>
             </div>
 
-            <div class="mt-10 p-6 bg-trovara-green rounded-2xl text-white">
-              <BrandIcon name="harvest" class="w-10 h-10 mb-3 icon-on-dark" />
-              <h4 class="font-bold text-lg mb-2">Planning a bulk supply?</h4>
-              <p class="text-white/70 text-sm leading-relaxed mb-5">
-                We plan nationwide wholesale supply across plantain, coconut, palm oil, pasture-raised chicken, and eggs.
-                Select "Bulk Order / Wholesale" in the form for priority handling - or
-                message the team on your preferred channel to share forecast volumes.
+            <div class="mt-10 border-t border-(--tv-border) pt-6">
+              <h3 class="farm-title text-2xl mb-3">Ordering in bulk?</h3>
+              <p class="text-(--tv-note) leading-relaxed mb-4">
+                Choose “Bulk Order / Wholesale” and tell us how much you need, how often and where we’d deliver.
               </p>
-              <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap gap-x-6">
                 <a
                   v-if="TELEGRAM_ORDER_URL"
                   :href="TELEGRAM_ORDER_URL"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#229ED9] hover:bg-[#1b8bc0] text-white font-semibold text-sm transition-colors"
+                  class="farm-link"
                 >
                   Chat on Telegram
-                  <span class="text-white/70 font-normal">@{{ TELEGRAM_CUSTOMER_BOT }}</span>
+                  <span class="ml-2 font-normal">@{{ TELEGRAM_CUSTOMER_BOT }}</span>
                 </a>
                 <a
                   :href="contactWhatsAppLink"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe57] text-white font-semibold text-sm transition-colors"
+                  class="farm-link"
                 >
                   WhatsApp Enquiry
                 </a>
@@ -245,7 +218,7 @@ const contactInfo = [
 
           <!-- Form -->
           <div class="md:col-span-3">
-            <div class="bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xs">
+            <div class="border-t border-(--tv-border) pt-7">
 
               <!-- Success State -->
               <div v-if="submitted" class="text-center py-12">
@@ -286,7 +259,7 @@ const contactInfo = [
                       required
                       :maxlength="FIELD_LIMITS.name"
                       placeholder="Ada Okonkwo"
-                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-trovara-cream focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder-gray-400 text-sm"
+                      class="w-full px-4 py-3 rounded-sm border border-(--tv-note) bg-(--tv-surface) focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder:text-(--tv-note) text-sm"
                     />
                   </div>
                   <div>
@@ -302,7 +275,7 @@ const contactInfo = [
                       required
                       :maxlength="FIELD_LIMITS.email"
                       placeholder="you@example.com"
-                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-trovara-cream focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder-gray-400 text-sm"
+                      class="w-full px-4 py-3 rounded-sm border border-(--tv-note) bg-(--tv-surface) focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder:text-(--tv-note) text-sm"
                     />
                   </div>
                 </div>
@@ -320,7 +293,7 @@ const contactInfo = [
                       inputmode="tel"
                       :maxlength="FIELD_LIMITS.phone"
                       placeholder="+234 810 000 0000"
-                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-trovara-cream focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder-gray-400 text-sm"
+                      class="w-full px-4 py-3 rounded-sm border border-(--tv-note) bg-(--tv-surface) focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder:text-(--tv-note) text-sm"
                     />
                   </div>
                   <div>
@@ -331,7 +304,7 @@ const contactInfo = [
                       id="contact-subject"
                       v-model="form.subject"
                       required
-                      class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-trovara-cream focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark text-sm"
+                      class="w-full px-4 py-3 rounded-sm border border-(--tv-note) bg-(--tv-surface) focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark text-sm"
                     >
                       <option v-for="s in subjects" :key="s.value" :value="s.value">
                         {{ s.label }}
@@ -351,7 +324,7 @@ const contactInfo = [
                     rows="5"
                     :maxlength="FIELD_LIMITS.message"
                     placeholder="Tell us how we can help you..."
-                    class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-trovara-cream focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder-gray-400 text-sm resize-none"
+                    class="w-full px-4 py-3 rounded-sm border border-(--tv-note) bg-(--tv-surface) focus:outline-hidden focus:ring-2 focus:ring-trovara-green/30 focus:border-trovara-green transition text-trovara-dark placeholder:text-(--tv-note) text-sm resize-none"
                   />
                   <p class="mt-1.5 text-xs text-gray-400 text-right">
                     {{ form.message.length }} / {{ FIELD_LIMITS.message }}

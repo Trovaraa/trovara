@@ -3,12 +3,23 @@ import { access, readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { createPinia, setActivePinia } from 'pinia'
 import { useProductsStore } from '../src/stores/products.ts'
+import { productArt } from '../src/components/products/productArt.ts'
 import { buildCataloguePageSchema, buildProductInformationSchema } from '../src/lib/catalogue-schema.ts'
 
 setActivePinia(createPinia())
 const products = useProductsStore().allProducts
 const published = products.filter((product) => product.available && product.id !== 'coming-soon')
 const root = new URL('../', import.meta.url)
+
+test('all published products have local catalogue artwork, including the non-story chicken page', async () => {
+  for (const product of published) {
+    const art = productArt(product.id)
+    assert.ok(art, product.id)
+    await access(new URL(`public/images/products/story-${art}.webp`, root))
+  }
+  assert.equal(productArt('coming-soon'), undefined)
+  assert.equal(productArt('constructor'), undefined)
+})
 
 test('catalogue describes the five published information pages, not incomplete products', () => {
   const schema = buildCataloguePageSchema(products)
