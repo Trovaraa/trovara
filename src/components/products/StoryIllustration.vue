@@ -5,7 +5,7 @@ import CropStory from './CropStory.vue'
 import { type StoryId } from './stories'
 
 const props = defineProps<{ product: StoryId, position: number, choice: number, replay: number, staticChapter?: boolean }>()
-defineEmits<{ arrived: [], complete: [] }>()
+defineEmits<{ ready: [available: boolean] }>()
 
 // Smoothly interpolate individual parts of the scene on the same scroll timeline.
 function phase(from: number, to: number) {
@@ -35,7 +35,7 @@ function flight(index: number) {
     <CropStory v-if="product !== 'eggs'" :product="product" :position="position" :choice="choice" />
     <div v-else class="scene">
       <NestingHen v-if="!staticChapter || position < 2" :static-chapter="!!staticChapter && position > 0" :position="position" :replay="replay"
-        @arrived="$emit('arrived')" @complete="$emit('complete')" />
+        @ready="$emit('ready', $event)" />
       <div v-if="position > 1" class="tray" :style="{
         opacity: phase(1.1, 1.3),
         transform: `translateY(${(1 - tray) * 22}%) rotate(${-8 + tray * 15}deg) scale(${.65 + tray * .35})`,

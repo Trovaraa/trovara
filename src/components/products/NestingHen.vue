@@ -1,25 +1,26 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useMediaQuery, useResizeObserver } from '@vueuse/core'
-import { ease, makeHen, stride } from './henMotion'
+import { computed, ref, watch } from 'vue'
+import { useDocumentVisibility, useEventListener, useIntersectionObserver, useMediaQuery, useRafFn } from '@vueuse/core'
+import { bannerOpen } from '../../lib/consent'
+import { ease, henPose, leaveNestAt, makeHen, returnToNestAt, stride } from './henMotion'
 
 const props = defineProps<{ position: number, replay: number, staticChapter: boolean }>()
+const emit = defineEmits<{ ready: [available: boolean] }>()
 const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+const narrow = useMediaQuery('(max-width: 759px)')
+const visibility = useDocumentVisibility()
+const scene = ref<HTMLElement>()
 const bird = ref<HTMLCanvasElement>()
-let entered = false
+const visible = ref(false)
 const laid = ref(0)
 const failed = ref(false)
-let playing = false
-const emit = defineEmits<{ arrived: [], complete: [] }>()
-let frame = 0
 let draw: ReturnType<typeof makeHen> | undefined
-let start = 0
-let approach = 0
-let lastTime = 0
-const step = .335
-const duration = () => approach * step + 3.55
+let elapsed = 0
+let returning = false
+
 const eggStyle = computed(() => {
-  const roll = laid.value
+  // Keep the egg on the same path as it returns to the nest and fades out.
+  const roll = Math.max(laid.value, ease(props.position, .12, .32))
   const inNest = 1 - ease(props.position, .36, .91)
   const pack = ease(props.position, 1.05, 1.32)
   const x = (-7 - roll * 22) * inNest + 42 * pack
@@ -27,99 +28,92 @@ const eggStyle = computed(() => {
   const tilt = (-18 - 40 * roll) * inNest + 58 * pack
   const scale = 1 - .82 * inNest - .74 * pack
   return {
-    opacity: Math.max(ease(roll, .04, .26), ease(props.position, .12, .32)) * (1 - ease(props.position, 1.22, 1.33)),
+    opacity: Math.max(ease(laid.value, .04, .26), ease(props.position, .12, .32)) * (1 - ease(props.position, 1.22, 1.33)),
     transform: `translate(${x}%, ${y}%) rotate(${tilt}deg) scale(${scale})`,
   }
 })
+
+// Observe the stationary nest, not the canvas that walks out of frame.
+useIntersectionObserver(scene, ([entry]) => {
+  visible.value = entry.isIntersecting && entry.intersectionRatio >= .35
+}, { threshold: .35 })
+
+const { pause, resume, isActive } = useRafFn(({ delta }) => {
+  render(elapsed + delta / 1000)
+}, { immediate: false })
 
 function render(time: number) {
   const canvas = bird.value
   const ctx = canvas?.getContext('2d')
   if (!canvas || !ctx || !draw) return
-  const arrive = approach * step
-  const sit = arrive + .26
-  const rise = sit + 2.04
-  const finish = duration()
-  const t = Math.min(finish, time)
-  const crouch = ease(t, sit, sit + .58) - ease(t, rise, rise + .5)
-  const inspect = ease(t, arrive - .7, arrive - .14) - ease(t, sit, sit + .38)
-  const advance = Math.min(t / step, approach) - approach
-  const depart = 2 * ease(t, rise + .35, finish)
-  const leave = ease(props.position, .18, .64)
-  const steps = advance + depart + leave * 5
-  const x = steps * stride
+  const pose = henPose(time, props.position, narrow.value ? 3 : 2, returning)
+  elapsed = pose.time
+  laid.value = pose.roll
+  if (pose.done) pause()
+  if (props.position >= leaveNestAt) return
+
   const scale = canvas.width / 840
-  canvas.style.transform = `translateX(${x / 8.4}%)`
+  canvas.style.transform = `translateX(${pose.steps * stride / 8.4}%)`
   ctx.setTransform(scale, 0, 0, scale, 0, 0)
   ctx.clearRect(0, 0, 840, 800)
   ctx.translate(70, 62)
-  draw(ctx, steps, crouch, inspect, t)
-
-  if (!entered && (advance >= -2.35 || approach < 6)) {
-    entered = true
-    emit('arrived')
-  }
-  laid.value = ease(t, sit + 1.52, rise + .72)
-  lastTime = t
-  if (t >= finish && playing) {
-    playing = false
-    emit('complete')
-  }
-}
-
-function tick(now: number) {
-  frame = 0
-  if (!start) start = now
-  render(Math.max(lastTime, (now - start) / 1000))
-  if (playing) frame = requestAnimationFrame(tick)
+  draw(ctx, pose.steps, pose.crouch, pose.inspect, elapsed)
 }
 
 function startWalk() {
-  cancelAnimationFrame(frame)
-  start = 0
-  if (!bird.value || !draw || reduced.value) return
-  const stage = bird.value.parentElement!.getBoundingClientRect()
-  // Walk in from the left of the page, or from the left of the phone screen.
-  const unit = stage.width * .72 / 700
-  approach = Math.min(20, Math.ceil((stage.left + stage.width * .88) / (stride * unit)))
-  entered = false
-  playing = true
-  render(props.position > .05 ? Infinity : 0)
-  if (playing) frame = requestAnimationFrame(tick)
+  pause()
+  if (!bird.value || !draw || !visible.value || visibility.value !== 'visible') return
+  returning = props.position >= leaveNestAt
+  resume()
+  render(0)
 }
 
-watch(() => props.replay, startWalk)
 watch(() => props.position, position => {
-  // Fast scrolling can finish the walk. A small scroll should never skip it.
-  if (playing) {
-    const scrub = ease(position, .05, .42) * duration()
-    if (scrub > lastTime) {
-      render(scrub)
-      start = performance.now() - scrub * 1000
-    }
-  } else if (position < .65) render(lastTime)
+  if (position >= leaveNestAt) returning = true
+  if (returning && position <= returnToNestAt) startWalk()
+  // While walking, the next animation frame already picks up the new position.
+  else if (visible.value && !isActive.value && visibility.value === 'visible') render(elapsed)
 })
-useResizeObserver(bird, () => render(lastTime))
-onMounted(async () => {
-  if (reduced.value || props.staticChapter) return
-  const source = new Image()
-  source.src = '/images/products/story-hen.webp'
+
+watch([visible, visibility, narrow, () => props.replay], startWalk, { flush: 'post' })
+// Dismissing the first-visit banner can uncover a scene that already played.
+watch(bannerOpen, open => {
+  if (!open && elapsed > .4 && props.position <= returnToNestAt) startWalk()
+})
+useEventListener('pageshow', event => {
+  if (event.persisted) startWalk()
+})
+
+// The canvas can be replaced when the visitor changes motion preferences.
+// Decode once per scene and reuse the artwork on every subsequent replay.
+watch(bird, async (canvas, _, onCleanup) => {
+  if (!canvas) return
+  let disposed = false
+  onCleanup(() => {
+    disposed = true
+    pause()
+    emit('ready', false)
+  })
   try {
-    await source.decode()
-    if (!bird.value) return
-    if (!bird.value.getContext('2d')) throw new Error('Canvas unavailable')
-    draw = makeHen(source)
+    if (!draw) {
+      const source = new Image()
+      source.fetchPriority = 'high'
+      source.src = '/images/products/story-hen.webp'
+      await source.decode()
+      if (disposed) return
+      draw = makeHen(source)
+    }
+    if (!canvas.getContext('2d')) throw new Error('Canvas unavailable')
+    emit('ready', true)
     startWalk()
   } catch {
-    failed.value = true
-    emit('arrived')
+    if (!disposed) failed.value = true
   }
-})
-onBeforeUnmount(() => cancelAnimationFrame(frame))
+}, { flush: 'post' })
 </script>
 
 <template>
-  <div class="nesting">
+  <div ref="scene" class="nesting">
     <div class="nest" :style="{ opacity: 1 - ease(position, .36, .86) }">
       <img src="/images/products/story-nest.webp" alt="">
     </div>
@@ -128,8 +122,8 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     </div>
     <img v-if="reduced || failed" class="rest" src="/images/products/story-nesting.webp" alt=""
       :style="{ opacity: 1 - ease(position, 0, .45) }">
-    <canvas v-else-if="!staticChapter" ref="bird" width="1008" height="960"
-      :style="{ opacity: 1 - ease(position, .4, .58) }" />
+    <canvas v-else-if="!staticChapter" ref="bird" :width="narrow ? 672 : 1008" :height="narrow ? 640 : 960"
+      :style="{ opacity: 1 - ease(position, .28, leaveNestAt) }" />
     <div class="nest straw" :style="{ opacity: 1 - ease(position, .26, .5) }">
       <img src="/images/products/story-nest.webp" alt="">
     </div>

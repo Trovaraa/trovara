@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { access } from 'node:fs/promises'
 import { stories, isStory } from '../src/components/products/stories.ts'
-import { footPose, stride } from '../src/components/products/henMotion.ts'
+import { footPose, henPose, leaveNestAt, returnToNestAt, stride } from '../src/components/products/henMotion.ts'
 
 test('only the four illustrated products use the story layout', () => {
   for (const id of ['plantain', 'eggs', 'coconut', 'palm-oil']) assert.ok(isStory(id))
@@ -29,6 +29,37 @@ test('the coconut processing choices lead to their own planned products', async 
   ])
   for (const option of actions) assert.equal(option.kicker, 'Planned after harvest')
   await access(new URL('../public/images/products/trovara-harvest-coconut-flour.webp', import.meta.url))
+})
+
+test('the hen walks immediately, settles before the egg rolls out and finishes within three seconds', () => {
+  for (const approach of [2, 3]) {
+    const first = henPose(0, 0, approach)
+    assert.equal(first.steps, -approach)
+    assert.equal(first.roll, 0)
+    assert.ok(henPose(.1, 0, approach).steps > first.steps)
+    assert.equal(henPose(.9, 0, approach).steps, 0)
+    const sitting = henPose(approach * .28 + .65, 0, approach)
+    assert.equal(sitting.crouch, 1)
+    assert.equal(sitting.roll, 0)
+    assert.ok(henPose(1.9, 0, approach).roll > 0)
+    const finish = henPose(3, 0, approach)
+    assert.ok(finish.done)
+    assert.equal(finish.crouch, 0)
+    assert.equal(finish.roll, 1)
+    assert.equal(finish.steps, 2)
+  }
+})
+
+test('scrolling to the egg completes the scene, and a replay at the return threshold starts fresh', () => {
+  const finish = henPose(0, leaveNestAt, 3)
+  assert.ok(finish.done)
+  assert.equal(finish.roll, 1)
+  assert.equal(henPose(finish.time, .2, 3).roll, 1)
+  const returning = henPose(finish.time, .2, 3, true)
+  assert.equal(returning.roll, 0)
+  assert.equal(returning.steps, -3)
+  assert.deepEqual(henPose(0, returnToNestAt, 3), henPose(0, 0, 3))
+  assert.deepEqual(henPose(.3, .04, 3), henPose(.3, 0, 3))
 })
 
 test('a planted foot stays fixed on the ground as the hen moves past it', () => {

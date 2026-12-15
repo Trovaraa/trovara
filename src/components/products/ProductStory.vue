@@ -8,8 +8,7 @@ const props = defineProps<{ product: StoryId, waitlist?: boolean }>()
 const story = computed(() => stories[props.product])
 const choice = ref(0)
 const replay = ref(0)
-const arrived = ref(false)
-const complete = ref(false)
+const canReplay = ref(false)
 const chapters = computed(() => {
   const [first, second] = story.value.chapters
   const flour = props.product === 'plantain' && choice.value === 1
@@ -58,11 +57,14 @@ watch(active, (index) => {
 }, { flush: 'post' })
 
 function replayHen() {
-  complete.value = false
-  arrived.value = false
-  if (animated.value && track.value) {
-    window.scrollTo({ top: window.scrollY + track.value.getBoundingClientRect().top, behavior: 'instant' })
+  if (!track.value) return
+  if (animated.value) {
+    const top = track.value.getBoundingClientRect().top
+    if (top < 0) window.scrollTo({ top: window.scrollY + top, behavior: 'instant' })
     measure()
+  } else {
+    // On short screens the button can be visible while the nest is below it.
+    track.value.querySelector('#chapter-0 .art')?.scrollIntoView({ block: 'center', behavior: 'instant' })
   }
   replay.value++
 }
@@ -72,6 +74,10 @@ function jump(index: number) {
   if (!animated.value) {
     track.value.querySelector(`#chapter-${index}`)?.scrollIntoView()
     focusHeading(index)
+    return
+  }
+  if (props.product === 'eggs' && index === 0 && active.value === 0 && canReplay.value) {
+    replayHen()
     return
   }
   focusChapter = active.value === index ? undefined : index
@@ -100,7 +106,7 @@ function jump(index: number) {
             class="chapter" :class="{ upcoming: i > active }"
             :inert="animated && active !== i"
           >
-            <div class="copy" :class="{ entrance: product === 'eggs' && i === 0 && !arrived && position < .05 }">
+            <div class="copy">
               <p class="kicker">{{ chapter.kicker }}</p>
               <component :is="i === 0 ? 'h1' : 'h2'" class="title" tabindex="-1">
                 <span v-if="i === 0 && (product === 'eggs' || product === 'palm-oil')" class="sr-only">Trovara {{ story.name }}. </span>
@@ -132,17 +138,21 @@ function jump(index: number) {
                 <button v-else-if="i === 1 && 'next' in story" type="button" :class="product === 'plantain' ? 'next' : 'join'" @click="jump(2)">
                   {{ product === 'plantain' ? (choice ? 'Mill flour' : 'Make dodo') : story.next }} <span aria-hidden="true">↓</span>
                 </button>
-                <button v-if="i === 0 && product === 'eggs' && complete" type="button" class="next replay" @click="replayHen">
-                  <span aria-hidden="true">↻</span> Replay
+                <button v-if="i === 0 && product === 'eggs'" type="button" class="next replay"
+                  :disabled="!canReplay" aria-label="Replay the hen laying an egg" @click="replayHen">
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8.1" />
+                  </svg> Replay
                 </button>
                 <a v-if="i === 2 && waitlist" href="#product-details" class="next">Product details</a>
               </div>
             </div>
             <StoryIllustration v-if="!animated" static-chapter :product="product" :position="i" :choice="choice" :replay="replay"
-              @arrived="arrived = true" @complete="complete = true" />
+              @ready="canReplay = $event" />
           </section>
           <StoryIllustration v-if="animated" :product="product" :position="position" :choice="choice" :replay="replay"
-            @arrived="arrived = true" @complete="complete = true" />
+            @ready="canReplay = $event" />
         </div>
 
         <nav v-if="animated" class="chapters" aria-label="Story chapters">
@@ -197,7 +207,8 @@ function jump(index: number) {
 .story-links a:hover, .next:hover { color: var(--accent); }
 .other-stories { display: flex; gap: clamp(16px, 2.8vw, 36px); }
 .other-stories [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 7px; }
-.replay { position: absolute; bottom: -48px; left: 0; color: var(--secondary); }
+.replay { position: absolute; bottom: -48px; left: 0; color: var(--secondary); gap: 7px; }
+.replay:disabled { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .replay { display: none; } }
 .story-links span, .actions span { font-size: 1.35em; line-height: 1; }
 .chapter {
@@ -235,11 +246,11 @@ function jump(index: number) {
 }
 .pinned .chapter.upcoming { transform: translateY(10px); }
 .title:focus { outline: none; }
-.pinned .copy { transition: opacity .18s, transform .18s; }
 @media (min-width: 760px) {
-  .pinned .entrance { transform: translateY(14px); opacity: 0; }
-  .pinned .chapter:first-child:focus-within .entrance { transform: none; opacity: 1; }
   .pinned .art { max-width: 100%; }
+  /* At tablet widths keep the first step clear of the title and the
+     departing hen inside the right edge, even on a tall screen. */
+  .spread:has(.replay) .art { max-width: 84%; }
 }
 .chapters, .story-links { background-color: var(--paper); }
 .copy { position: relative; }
@@ -343,9 +354,9 @@ function jump(index: number) {
   .other-stories { gap: clamp(9px, 3vw, 18px); }
   .other-stories [aria-current] { display: none; }
   .replay { position: static; }
-  .actions:has(.replay) { gap: 10px; }
+  .actions:has(.replay) { gap: clamp(5px, 2.4vw, 10px); }
   .actions:has(.replay) > * { font-size: 12px; gap: 4px; padding-inline: 0; }
-  .actions:has(.replay) .join { padding-inline: 11px; }
+  .actions:has(.replay) .join { padding-inline: clamp(6px, 2.6vw, 11px); }
   .choices button { min-width: 72px; padding-inline: 14px; }
   .chapter, .pinned .spread { grid-template-columns: 100%; }
   .chapter { gap: 26px; padding-block: 30px; }

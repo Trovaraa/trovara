@@ -10,6 +10,37 @@ export function ease(value: number, start: number, end: number) {
   return x * x * (3 - 2 * x)
 }
 
+// Measure the approach in strides within the illustration. Crossing the entire
+// page made the wait depend on screen width and covered the title on replay.
+const stepTime = .28
+export const leaveNestAt = .44
+export const returnToNestAt = .12
+
+export function henPose(elapsed: number, position: number, approach: number, returning = false) {
+  // On the way back, reveal the starting pose as the egg shrinks. Showing the
+  // finished pose here would make the hen jump across the nest at replay.
+  if (returning && position < leaveNestAt) {
+    return { time: 0, steps: -approach, crouch: 0, inspect: 0, roll: 0, done: true }
+  }
+  const arrive = approach * stepTime
+  const sit = arrive + .1
+  const rise = sit + 1
+  const finish = rise + 1.05
+  // Small scrolls leave the walk alone. A quick jump to the egg still
+  // finishes the action, even if the image has only just decoded.
+  const time = Math.min(finish, Math.max(elapsed, ease(position, .15, leaveNestAt) * finish))
+  const advance = Math.min(time / stepTime, approach) - approach
+  const depart = 2 * ease(time, rise + .27, finish)
+  return {
+    time,
+    steps: advance + depart + ease(position, .26, .64) * 5,
+    crouch: ease(time, sit, sit + .44) - ease(time, rise, rise + .42),
+    inspect: ease(time, arrive - .48, arrive) - ease(time, sit, sit + .3),
+    roll: ease(time, sit + .72, rise + .62),
+    done: time >= finish,
+  }
+}
+
 // During stance the travel of the body and the offset of the toes cancel.
 // The far foot is half a cycle ahead, with a brief double contact on landing.
 export function footPose(steps: number, far: boolean) {
