@@ -248,9 +248,8 @@ function jump(index: number) {
 .title:focus { outline: none; }
 @media (min-width: 760px) {
   .pinned .art { max-width: 100%; }
-  /* At tablet widths keep the first step clear of the title and the
-     departing hen inside the right edge, even on a tall screen. */
-  .spread:has(.replay) .art { max-width: 84%; }
+  /* Leave room for the push-off to the left of the nest. */
+  .spread:has(.replay) .art { max-width: 78%; }
 }
 .chapters, .story-links { background-color: var(--paper); }
 .copy { position: relative; }
@@ -362,6 +361,8 @@ function jump(index: number) {
   .chapter { gap: 26px; padding-block: 30px; }
   .pinned .spread { grid-template-rows: auto minmax(0, 1fr); padding-top: clamp(12px, 2.5svh, 35px); }
   .pinned .art { height: min(94%, 77vw, 410px); width: auto; }
+  .pinned .spread:has(.replay) .art { height: min(94%, 63vw, 410px); }
+  .chapter:has(.replay) .art { max-width: 63vw; }
   .copy { text-align: center; }
   .kicker { font-size: 10px; margin-bottom: 12px; justify-content: center; }
   .kicker::before { display: none; }

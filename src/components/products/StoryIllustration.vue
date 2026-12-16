@@ -33,7 +33,7 @@ function flight(index: number) {
 <template>
   <div class="art" aria-hidden="true">
     <CropStory v-if="product !== 'eggs'" :product="product" :position="position" :choice="choice" />
-    <div v-else class="scene">
+    <div v-else class="scene" :style="{ '--approach': 1 - phase(.35, .9) }">
       <NestingHen v-if="!staticChapter || position < 2" :static-chapter="!!staticChapter && position > 0" :position="position" :replay="replay"
         @ready="$emit('ready', $event)" />
       <div v-if="position > 1" class="tray" :style="{
@@ -73,7 +73,7 @@ function flight(index: number) {
   pointer-events: none;
   user-select: none;
 }
-.scene { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; transform: translateX(calc(9% * var(--approach))); }
 .seal {
   position: absolute;
   left: 3%;
@@ -84,6 +84,7 @@ function flight(index: number) {
   border-radius: 50%;
   box-shadow: 0 2px 6px #75471220;
 }
+.scene + .seal { top: 0; left: auto; right: 4%; width: 17%; }
 .seal svg { font-size: 10px; font-weight: 800; letter-spacing: 1.35px; }
 .seal img { position: absolute; width: 39%; top: 27%; left: 30.5%; }
 .tray {
