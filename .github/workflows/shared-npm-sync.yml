@@ -1,0 +1,55 @@
+name: Open shared dependency PRs
+
+on:
+  push:
+    branches: [main]
+    paths: [shared-npm.json]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview without creating branches or pull requests
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-npm-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Trovaraa/trovara' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: shared-npm-sync
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /shared-npm.json
+            /scripts/shared-npm.mjs
+            /scripts/shared-npm-prs.mjs
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Issue a short-lived token for the three repositories
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.SHARED_NPM_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SHARED_NPM_APP_PRIVATE_KEY }}
+          owner: Trovaraa
+          repositories: trovara,trovara-shop,trovara-os
+          permission-contents: ${{ inputs.dry_run && 'read' || 'write' }}
+          permission-pull-requests: ${{ inputs.dry_run && 'read' || 'write' }}
+      - name: Plan all updates and open review branches
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.dry_run == false }}
+        run: node scripts/shared-npm-prs.mjs

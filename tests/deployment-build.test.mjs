@@ -7,6 +7,8 @@ test('Netlify builds once in the explicit deployment context and preserves previ
   const buildStep = workflow.slice(workflow.indexOf('- name: Build'), workflow.indexOf('- name: Deploy production'))
   assert.match(buildStep, /github.event.pull_request.user.login == 'dependabot\[bot\]'/)
   assert.match(buildStep, /github.event.pull_request.head.repo.full_name != github.repository/)
+  assert.ok(buildStep.includes("startsWith(github.head_ref, 'automation/shared-npm-')"))
+  assert.ok(workflow.includes("!startsWith(github.head_ref, 'automation/shared-npm-')"))
   assert.match(buildStep, /run: npm run build/)
   assert.match(workflow, /JOURNAL_API_URL: https:\/\/os\.trovara\.farm\/public\/journal/)
   const commands = [...workflow.matchAll(/npx --yes netlify-cli@[^\n]+ deploy([\s\S]*?)\n        env:/g)]

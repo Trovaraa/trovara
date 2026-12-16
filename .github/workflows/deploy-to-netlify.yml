@@ -52,6 +52,7 @@ jobs:
         if: >-
           github.event_name == 'pull_request' &&
           (github.event.pull_request.user.login == 'dependabot[bot]' ||
+          startsWith(github.head_ref, 'automation/shared-npm-') ||
           github.event.pull_request.head.repo.full_name != github.repository)
         run: npm run build
         env:
@@ -84,6 +85,7 @@ jobs:
         if: >-
           github.event_name == 'pull_request' &&
           github.event.pull_request.user.login != 'dependabot[bot]' &&
+          !startsWith(github.head_ref, 'automation/shared-npm-') &&
           github.event.pull_request.head.repo.full_name == github.repository
         run: >-
           npx --yes netlify-cli@27.1.1 deploy
