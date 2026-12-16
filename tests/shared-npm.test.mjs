@@ -1,8 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { plan, prepare } from '../scripts/shared-npm.mjs'
+import { plan, validateCatalog } from '../scripts/shared-npm.mjs'
 
 const versions = { vue: '^3.5.47', glob: '14.0.8', vite: '^6.4.6' }
 
@@ -53,13 +51,18 @@ test('rejects missing installations, tags and unsupported version formats', () =
   assert.throws(() => plan(files, lock, versions), /Missing direct dependency/)
 })
 
-test('the repository matches the shared catalog and reports stale lock metadata', () => {
-  const root = new URL('../', import.meta.url)
-  assert.equal(prepare(fileURLToPath(root), false).drift, 0)
-  const manifest = JSON.parse(readFileSync(new URL('package.json', root)))
-  const lock = JSON.parse(readFileSync(new URL('package-lock.json', root)))
-  lock.packages[''].dependencies.vue = '^3.5.0'
-  const review = plan({ '': manifest }, lock)
+test('reports stale lock metadata even when the direct install is current', () => {
+  const { files, lock } = fixture()
+  lock.packages.app.dependencies.vue = '^3.5.0'
+  const review = plan(files, lock, { vue: '^3.5.46' })
   assert.equal(review.changes.length, 1)
   assert.match(review.changes[0], /vue /)
+})
+
+test('validates proposed catalog entries including packages used only by another caller', () => {
+  validateCatalog(versions, { ...versions, vue: '^3.5.48', pinia: '^3.0.4' })
+  for (const invalid of [{}, null, [], { ...versions, vue: '^3.5.46' }, { ...versions, extra: 'latest' },
+    { ...versions, '../bad': '1.0.0' }]) {
+    assert.throws(() => validateCatalog(versions, invalid))
+  }
 })

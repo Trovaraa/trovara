@@ -8,9 +8,13 @@ on:
       - '**/package.json'
       - package-lock.json
       - shared-npm.json
+      - .github/shared-npm.sha
       - scripts/shared-npm.mjs
+      - scripts/shared-npm-prs.mjs
       - tests/shared-npm.test.mjs
+      - tests/shared-npm-prs.test.mjs
       - .github/workflows/shared-npm.yml
+      - .github/workflows/shared-npm-sync.yml
 
 permissions:
   contents: read
@@ -31,12 +35,15 @@ jobs:
             /package-lock.json
             /api/package.json
             /app/package.json
+            /.github/shared-npm.sha
+            /shared-npm.json
             /.nvmrc
-      - name: Fetch the policy from this workflow's own commit
+      - name: Fetch the pinned checker and catalog history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
+          fetch-depth: 0
           path: policy
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -47,4 +54,5 @@ jobs:
         with:
           node-version-file: project/.nvmrc
           package-manager-cache: false
-      - run: node policy/scripts/shared-npm.mjs project
+      - name: Check the applied versions and validate any proposed catalog
+        run: node policy/scripts/shared-npm.mjs --ci project
