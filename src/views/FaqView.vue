@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { supplySummary } from '../data/forecasts'
 import { buildWhatsAppLink } from '../lib/whatsapp'
 
 interface FaqItem {
@@ -22,7 +23,7 @@ const faqs: FaqGroup[] = [
       },
       {
         q: 'When will products be available?',
-        a: 'First supply is forecast for palm oil and chicken in December 2026, plantain in March 2027, and coconut in June 2027. Eggs remain on a waitlist until their first date is confirmed. Join each product waitlist for updates.',
+        a: `${supplySummary} Join the waitlist on the product page and we’ll let you know when orders open.`,
       },
       {
         q: 'What plantain varieties do you grow?',

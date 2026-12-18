@@ -12,6 +12,7 @@ import { productColorClasses } from '../lib/productColors'
 import { buildWhatsAppLink, PRODUCT_MESSAGES } from '../lib/whatsapp'
 import { TELEGRAM_CTA_CLASS, TELEGRAM_CUSTOMER_BOT, TELEGRAM_ORDER_URL } from '../lib/telegram'
 import { useProductsStore } from '../stores/products'
+import { forecasts } from '../data/forecasts'
 import { buildProductInformationSchema } from '../lib/catalogue-schema'
 
 const route = useRoute()
@@ -141,8 +142,8 @@ watch(
       <div class="max-w-lg">
         <h2 class="farm-title text-4xl md:text-5xl">A morning with the hens</h2>
         <p class="mt-5 text-(--tv-note) leading-7">
-          At dawn we collect the eggs by hand. We grade them and mark each crate with the collection date.
-          Out in the paddocks, the hens forage on fresh grass. We rotate their pasture to give the grass time to recover.
+          At dawn we’ll collect the eggs by hand, grade them and mark each crate with the collection date.
+          We’ll move the hens between paddocks so the grass has time to recover.
         </p>
         <RouterLink to="/farm/" class="mt-4 farm-link">How we farm</RouterLink>
       </div>
@@ -179,10 +180,10 @@ watch(
         <div class="space-y-4">
           <div
             v-for="item in [
-              { q: 'What does “pasture-raised” actually mean?', a: 'The hens spend their days outdoors on open grass paddocks. We regularly move them to fresh pasture.' },
-              { q: 'Can I order eggs now?', a: 'Not yet. Join the waitlist and we will contact you when the first crates are available. No order or payment is taken today.' },
+              { q: 'What does “pasture-raised” actually mean?', a: 'The hens will spend their days outdoors, foraging on grass. We’ll move them to fresh pasture regularly.' },
+              { q: 'Can I order eggs now?', a: `Not yet. We expect the first crates in ${forecasts.eggs.period}. You can join the waitlist for free today.` },
               { q: 'Where will you deliver?', a: 'We plan nationwide delivery across Nigeria once egg supply opens. Timing and logistics will be confirmed by destination, order size, and product handling needs.' },
-              { q: 'What happens after I join?', a: 'We will use the contact you provide to share the first availability date and buying details when supply opens.' },
+              { q: 'What happens after I join?', a: 'We’ll contact you when orders open with prices and details on how to buy.' },
             ]"
             :key="item.q"
             class="border-t border-(--tv-border) pt-5 pb-2"

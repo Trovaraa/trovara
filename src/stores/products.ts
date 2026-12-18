@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { forecasts } from '../data/forecasts.ts'
 import type { Product } from '../types'
 
 export const useProductsStore = defineStore('products', {
@@ -21,7 +22,7 @@ export const useProductsStore = defineStore('products', {
         bgColor: '#FDF5EE',
         available: true,
         waitlist: true,
-        availabilityNote: 'First harvest forecast for June 2027',
+        availabilityNote: forecasts.coconut.note,
         image: '/images/products/trovara-fresh-coconut.jpg',
         imageAlt: 'Trovara Fresh Coconut, naturally grown and responsibly farmed',
         specs: [
@@ -30,7 +31,7 @@ export const useProductsStore = defineStore('products', {
           { label: 'Coconut flour', value: 'Planned after harvest · pack sizes to be confirmed' },
           { label: 'Packaging', value: 'Mesh bags (25-50 kg) or custom bulk; retail packs for processed lines' },
           { label: 'Shelf life', value: '3-4 weeks at ambient; longer with cold chain; processed packs TBD' },
-          { label: 'First harvest', value: 'June 2027 (forecast)' },
+          forecasts.coconut.spec,
           { label: 'MOQ', value: 'Contact for volume-based minimums' },
           { label: 'Delivery', value: 'Nationwide across Nigeria (planned once supply opens)' },
         ],
@@ -52,7 +53,7 @@ export const useProductsStore = defineStore('products', {
         bgColor: '#FEFAED',
         available: true,
         waitlist: true,
-        availabilityNote: 'First harvest forecast for March 2027',
+        availabilityNote: forecasts.plantain.note,
         image: '/images/products/trovara-fresh-plantain.jpg',
         imageAlt: 'Trovara Fresh Plantain, naturally grown and responsibly farmed',
         specs: [
@@ -60,7 +61,7 @@ export const useProductsStore = defineStore('products', {
           { label: 'Processed SKUs', value: 'TRV-DRP-PACK · dried chips · TRV-PLF-PACK · flour (planned)' },
           { label: 'Packaging', value: 'Graded cartons: 15 kg or 25 kg; retail packs for chips and flour' },
           { label: 'Shelf life', value: 'Green: 7-10 days; ripe: 3-5 days; chips/flour: up to 12 months' },
-          { label: 'First harvest', value: 'March 2027 (forecast)' },
+          forecasts.plantain.spec,
           { label: 'MOQ', value: 'Contact for product-specific minimums' },
           { label: 'Delivery', value: 'Nationwide across Nigeria (planned once supply opens)' },
         ],
@@ -71,9 +72,9 @@ export const useProductsStore = defineStore('products', {
         category: 'poultry' as const,
         tagline: 'Raised outdoors on grass and grain',
         description:
-          'We raise our chickens on open grass. They forage outdoors, with grain and clean water alongside the pasture.',
+          'Our chickens will forage on open grass, with grain and clean water alongside the pasture.',
         benefits: [
-          'The birds have pasture access without cages.',
+          'The birds will have access to pasture without cages.',
           'Our production plan excludes growth hormones.',
           'We’ll offer whole dressed birds, with cuts on request.',
         ],
@@ -82,14 +83,14 @@ export const useProductsStore = defineStore('products', {
         bgColor: '#EDF7F1',
         available: true,
         waitlist: true,
-        availabilityNote: 'First supply forecast for December 2026',
+        availabilityNote: forecasts.poultry.note,
         image: '/images/products/pasture-raised-chicken.jpg',
         imageAlt: 'Trovara pasture-raised chickens foraging on open grass',
         specs: [
           { label: 'SKUs', value: 'TRV-CHK-BIRD · whole dressed birds; cuts on request' },
           { label: 'Packaging', value: 'Whole dressed birds; pre-cut options available on request' },
           { label: 'Shelf life', value: 'Fresh dressed birds: 3-5 days refrigerated; longer frozen' },
-          { label: 'First supply', value: 'December 2026 (forecast)' },
+          forecasts.poultry.spec,
           { label: 'MOQ', value: 'Contact for recurring supply contracts' },
           { label: 'Delivery', value: 'Nationwide across Nigeria (planned once supply opens)' },
         ],
@@ -100,9 +101,9 @@ export const useProductsStore = defineStore('products', {
         category: 'eggs' as const,
         tagline: 'Pasture-raised eggs, graded on the farm',
         description:
-          'Our hens forage on fresh pasture every day. We collect the eggs by hand each morning and grade them before they leave the farm.',
+          'Our hens will forage on fresh pasture. We’ll collect the eggs by hand each morning and grade them before they leave the farm.',
         benefits: [
-          'We move the hens to fresh grass as the paddocks recover.',
+          'We’ll move the hens to fresh grass as the paddocks recover.',
           'Our plan excludes routine antibiotics and hormones.',
           'We’ll stamp the collection date on each crate.',
         ],
@@ -111,13 +112,14 @@ export const useProductsStore = defineStore('products', {
         bgColor: '#FEF6E7',
         available: true,
         waitlist: true,
-        availabilityNote: 'Join the waitlist for first availability',
+        availabilityNote: forecasts.eggs.note,
         image: '/images/products/trovara-fresh-eggs.jpg',
         imageAlt: 'Trovara Fresh Eggs, pasture-raised and graded on the farm',
         specs: [
           { label: 'SKUs', value: 'TRV-EGG-CRATE · crate of 30 pasture-raised eggs' },
           { label: 'Packaging', value: 'Crates of 30; half-crates on request' },
           { label: 'Freshness', value: 'Collected at dawn; date-stamped per crate' },
+          forecasts.eggs.spec,
           { label: 'Delivery', value: 'Nationwide across Nigeria (planned once supply opens)' },
           { label: 'MOQ', value: 'To be confirmed when supply opens; volume pricing for trade' },
         ],
@@ -139,13 +141,13 @@ export const useProductsStore = defineStore('products', {
         bgColor: '#FFF4E8',
         available: true,
         waitlist: true,
-        availabilityNote: 'First harvest forecast for December 2026',
+        availabilityNote: forecasts['palm-oil'].note,
         image: '/images/products/trovara-fresh-palm-oil.jpg',
         imageAlt: 'Trovara Fresh Palm Oil, naturally grown and responsibly farmed',
         specs: [
           { label: 'SKUs', value: 'TRV-POL-1L · TRV-POL-BULK (planned)' },
           { label: 'Packaging', value: 'Retail bottles and food-service bulk formats to be confirmed' },
-          { label: 'First harvest', value: 'December 2026 (forecast)' },
+          forecasts['palm-oil'].spec,
           { label: 'MOQ', value: 'To be confirmed before supply opens' },
           { label: 'Delivery', value: 'Nationwide across Nigeria (planned once supply opens)' },
         ],
