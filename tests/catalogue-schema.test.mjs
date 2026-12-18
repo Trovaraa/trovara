@@ -11,6 +11,22 @@ const products = useProductsStore().allProducts
 const published = products.filter((product) => product.available && product.id !== 'coming-soon')
 const root = new URL('../', import.meta.url)
 
+test('all five products show matching first dates in the waitlist and pack specifications', () => {
+  const expected = {
+    coconut: ['First harvest', 'June 2028'],
+    plantain: ['First harvest', 'March 2027'],
+    'palm-oil': ['First harvest', 'March 2027'],
+    poultry: ['First supply', 'March 2027'],
+    eggs: ['First supply', 'March 2027'],
+  }
+  for (const [id, [label, period]] of Object.entries(expected)) {
+    const product = published.find((item) => item.id === id)
+    assert.ok(product?.waitlist, id)
+    assert.equal(product.availabilityNote, `${label} forecast for ${period}`, id)
+    assert.equal(product.specs.find((row) => row.label === label)?.value, `${period} (forecast)`, id)
+  }
+})
+
 test('all published products have local catalogue artwork, including the non-story chicken page', async () => {
   for (const product of published) {
     const art = productArt(product.id)

@@ -3,6 +3,7 @@ import SectionHeader from '../components/ui/SectionHeader.vue'
 import HarvestCalendar from '../components/ui/HarvestCalendar.vue'
 import TestimonialsSection from '../components/ui/TestimonialsSection.vue'
 import { testimonials } from '../data/testimonials'
+import { forecasts, supplySummary } from '../data/forecasts'
 import { buildWhatsAppLink } from '../lib/whatsapp'
 import { TELEGRAM_CUSTOMER_BOT, TELEGRAM_ORDER_URL } from '../lib/telegram'
 
@@ -13,33 +14,33 @@ const wholesaleWhatsAppLink = buildWhatsAppLink(
 const harvestWindows = [
   {
     product: 'Palm oil',
-    period: 'December 2026',
+    period: forecasts['palm-oil'].period,
     status: 'forecast' as const,
-    note: 'First harvest forecast; pack formats will be confirmed before supply opens',
+    note: 'We’ll confirm pack sizes before orders open.',
   },
   {
     product: 'Pasture-raised chicken',
-    period: 'December 2026',
+    period: forecasts.poultry.period,
     status: 'forecast' as const,
-    note: 'First supply forecast; join the waitlist for updates',
+    note: 'Join the waitlist for updates on the first dressed birds.',
+  },
+  {
+    product: 'Pasture-raised eggs',
+    period: forecasts.eggs.period,
+    status: 'forecast' as const,
+    note: 'Join the waitlist for updates on the first crates.',
   },
   {
     product: 'Plantain',
-    period: 'March 2027',
+    period: forecasts.plantain.period,
     status: 'forecast' as const,
     note: 'First commercial harvest forecast',
   },
   {
     product: 'Coconut',
-    period: 'June 2027',
+    period: forecasts.coconut.period,
     status: 'forecast' as const,
     note: 'First harvest forecast. Flour, oil, milk and chips are planned to follow.',
-  },
-  {
-    product: 'Pasture-raised eggs',
-    period: 'Date to be confirmed',
-    status: 'waitlist' as const,
-    note: 'Join the product waitlist to receive the first availability date',
   },
 ]
 
@@ -47,17 +48,17 @@ const productLines = [
   {
     title: 'Palm Oil',
     detail: 'Traceable palm oil planned for retail and food-service buyers.',
-    points: ['First harvest forecast for December 2026', 'Pack sizes confirmed before supply opens'],
+    points: [forecasts['palm-oil'].note, 'Pack sizes confirmed before supply opens'],
   },
   {
     title: 'Pasture-raised Chicken',
     detail: 'Dressed birds planned for kitchens, hotels, and retail cold chain.',
-    points: ['First supply forecast for December 2026', 'Whole birds, with cuts on request'],
+    points: [forecasts.poultry.note, 'Whole birds, with cuts on request'],
   },
   {
     title: 'Fresh Plantain',
     detail: 'Green or ripe plantain graded for kitchens, retail, and processing.',
-    points: ['First harvest forecast for March 2027', '15 kg and 25 kg graded cartons'],
+    points: [forecasts.plantain.note, '15 kg and 25 kg graded cartons'],
   },
   {
     title: 'Plantain Chips & Flour',
@@ -67,7 +68,7 @@ const productLines = [
   {
     title: 'Coconut',
     detail: 'Mature whole coconuts for retail and processing.',
-    points: ['First harvest forecast for June 2027', 'Mesh bags or custom bulk'],
+    points: [forecasts.coconut.note, 'Mesh bags or custom bulk'],
   },
   {
     title: 'Coconut Flour, Oil, Milk & Chips',
@@ -77,7 +78,7 @@ const productLines = [
   {
     title: 'Pasture-raised Eggs',
     detail: 'Farm-fresh crates for homes, hospitality, and retail once supply opens.',
-    points: ['Waitlist for first availability date', 'Crates of 30, with half-crates on request'],
+    points: [forecasts.eggs.note, 'Crates of 30, with half-crates on request'],
   },
 ]
 </script>
@@ -126,8 +127,7 @@ const productLines = [
             <p class="farm-label mb-2">Harvest Timeline</p>
             <p class="text-trovara-dark font-semibold mb-2">Clear first-harvest forecasts</p>
             <p class="text-sm text-gray-600 leading-relaxed">
-              Palm oil and chicken are targeted for December 2026, plantain for March 2027,
-              and coconut for June 2027. Dates remain forecasts until harvest readiness is confirmed.
+              {{ supplySummary }} We’ll confirm dates before you place an order.
             </p>
           </div>
           <div class="border-t border-(--tv-border) pt-5">

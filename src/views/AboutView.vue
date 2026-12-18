@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import SectionHeader from '../components/ui/SectionHeader.vue'
+import { supplySummary } from '../data/forecasts'
 import type { TeamMember } from '../types'
 
 const selectedMember = ref<TeamMember | null>(null)
@@ -108,8 +109,7 @@ const team: TeamMember[] = [
         <div>
           <h2 class="farm-title text-4xl mb-5">Our first harvests</h2>
           <p class="leading-7 text-(--tv-note)">
-            We expect our first palm oil and chicken in December 2026, plantain in March 2027 and coconut in June 2027.
-            These are forecasts. We’ll confirm a date for eggs when the flock is ready.
+            {{ supplySummary }}
           </p>
         </div>
         <div>

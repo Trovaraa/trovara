@@ -12,7 +12,7 @@ const products = useProductsStore().availableProducts
       <div>
         <h1 class="farm-title">We grow food<br />in <em>Ogun State.</em></h1>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-(--tv-note)">
-          Our first plantain, coconut and palm harvests are ahead of us. On the pasture, we raise chickens for meat and eggs.
+          Our first plantain, coconut and palm harvests are ahead of us. We plan to raise chickens on pasture for meat and eggs.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
           <RouterLink to="/products/" class="btn-primary">Our produce</RouterLink>
