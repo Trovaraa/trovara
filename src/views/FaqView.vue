@@ -82,11 +82,11 @@ const faqs: FaqGroup[] = [
     items: [
       {
         q: 'Can you help me start my own farm?',
-        a: 'Yes. Our Farm Advisory Services cover farm setup, soil health, crop planning, irrigation design, training, post-harvest systems, and market linkage. They are presented separately from Trovara Farm OS on our Services page.',
+        a: 'Yes. Our Farm Advisory Services cover farm setup, soil health, crop planning, irrigation design, training, post-harvest systems, and market linkage. They are presented separately from Trovara OS on our Services page.',
       },
       {
-        q: 'What is Trovara Farm OS?',
-        a: 'Farm OS stands for Operations System: the software we use to run Trovara Farm. It covers daily tasks, field teams, inventory, records, and channel bots. We offer it as a service so other farms can run with the same clarity.',
+        q: 'What is Trovara OS?',
+        a: 'Trovara OS is the software we use to run Trovara Farm. We use it to assign work, record field reports and track stock. Other farms can request a walkthrough to see how it would work for their team.',
       },
       {
         q: 'How much do your farm services cost?',

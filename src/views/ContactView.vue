@@ -64,7 +64,7 @@ const subjects = [
   { value: 'waitlist',      label: 'Product Waitlist / Availability' },
   { value: 'shop',          label: 'Shop Account / Orders' },
   { value: 'farm-visit',    label: 'Farm Visit' },
-  { value: 'farm-os',       label: 'Trovara Farm OS (Operations System)' },
+  { value: 'farm-os',       label: 'Trovara OS' },
   { value: 'farm-advisory', label: 'Farm Advisory Services' },
   { value: 'partnership',   label: 'Distribution Partnership' },
   { value: 'export',        label: 'Export Enquiry' },

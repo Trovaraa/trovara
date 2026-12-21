@@ -46,12 +46,12 @@
   },
   {
     "path": "/services",
-    "title": "Farm OS & Farm Advisory Services - Trovara Farm",
-    "description": "Explore Trovara Farm OS and hands-on Farm Advisory Services."
+    "title": "Trovara OS & Farm Advisory Services - Trovara Farm",
+    "description": "Explore Trovara OS and hands-on Farm Advisory Services."
   },
   {
     "path": "/farm-os",
-    "title": "Trovara Farm OS - Farm Operations Software",
+    "title": "Trovara OS - Farm Operations Software",
     "description": "Run tasks, field reports, inventory, traceability and sales in one role-aware farm operations system."
   },
   {

@@ -7,7 +7,7 @@ const modules = [
   { title: 'Stock & products', body: 'Track products by SKU and unit, then reconcile inputs, outputs, and adjustments.' },
   { title: 'Harvest & traceability', body: 'Keep harvest-lot records that can follow a product through sale and delivery.' },
   { title: 'Sales & support', body: 'Coordinate customers, orders, complaints, and sales without giving sales staff stock-edit access.' },
-  { title: 'Farm copilot', body: 'Ask questions, upload a photo, and take role-scoped actions using the records you can access.' },
+  { title: 'Trovara Co-Pilot', body: 'Ask questions, upload a photo, and take role-scoped actions using the records you can access.' },
 ]
 
 const roles = [
@@ -21,8 +21,8 @@ const roles = [
 <template>
   <div>
     <ServiceOverview
-      title="Trovara Farm OS"
-      introduction="Assign a job in the morning, see what the team recorded in the field and check what’s ready for sale. Farm OS keeps those records together."
+      title="Trovara OS"
+      introduction="Assign a job in the morning, see what the team recorded in the field and check what’s ready for sale. Trovara OS keeps those records together."
       contact="/contact?subject=farm-os"
       action="Request a walkthrough"
       :items="modules"
@@ -44,7 +44,7 @@ const roles = [
       </div>
     </section>
     <div class="container-trovara py-14 flex flex-wrap items-center justify-between gap-6">
-      <h2 class="farm-title text-3xl">See how Farm OS would fit your team</h2>
+      <h2 class="farm-title text-3xl">See how Trovara OS would fit your team</h2>
       <RouterLink to="/contact?subject=farm-os" class="btn-primary">Book a walkthrough</RouterLink>
     </div>
   </div>

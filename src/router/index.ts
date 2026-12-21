@@ -124,9 +124,9 @@ const router = createRouter({
       name: 'services',
       component: () => import('../views/ServicesView.vue'),
       meta: {
-        title: 'Farm OS & Farm Advisory Services - Trovara Farm',
+        title: 'Trovara OS & Farm Advisory Services - Trovara Farm',
         description:
-          'Explore Trovara Farm OS for daily operations and separate hands-on Farm Advisory Services covering setup, soil, crops, irrigation, training, and market linkage.',
+          'Explore Trovara OS for daily operations and separate hands-on Farm Advisory Services covering setup, soil, crops, irrigation, training, and market linkage.',
       },
     },
     {
@@ -134,7 +134,7 @@ const router = createRouter({
       name: 'farm-os',
       component: () => import('../views/FarmOsView.vue'),
       meta: {
-        title: 'Trovara Farm OS - Farm Operations Software',
+        title: 'Trovara OS - Farm Operations Software',
         description:
           'Run tasks, field reports, products, inventory, traceability, sales, and customer support in one role-aware farm operations system.',
       },
