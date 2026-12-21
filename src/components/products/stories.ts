@@ -21,7 +21,7 @@ export const stories = {
       { label: 'The hen', kicker: 'Pasture-raised eggs', title: 'It starts', accent: 'with a hen.',
         body: 'Fresh grass, room to roam and a quiet place to lay on our farm in Ogun State.' },
       { label: 'The egg', kicker: 'Morning rounds', title: 'Up with', accent: 'the sun.',
-        body: 'At dawn we collect the eggs by hand. We grade them on the farm and mark each crate with the collection date.' },
+        body: 'At dawn we’ll collect the eggs by hand, grade them on the farm and mark each crate with the collection date.' },
     ],
     label: 'The crate', group: 'Preview crate size',
     options: [

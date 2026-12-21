@@ -2,31 +2,32 @@
 import SectionHeader from '../components/ui/SectionHeader.vue'
 import InfographicFigure from '../components/ui/InfographicFigure.vue'
 import ProduceImage from '../components/products/ProduceImage.vue'
+import { forecasts } from '../data/forecasts'
 
 const operations = [
   {
     id: 'coconut',
     link: 'Inside a coconut',
     title: 'Coconut Plantation',
-    desc: 'Our coconut trees grow in well-draining tropical soil. We grow other crops between the palms and add organic matter to the soil. We expect to pick the first mature coconuts in June 2027.',
+    desc: `Our coconut trees grow in well-draining tropical soil. We grow other crops between the palms and add organic matter to the soil. We expect to pick the first mature coconuts in ${forecasts.coconut.period}.`,
   },
   {
     id: 'plantain',
     link: 'Green or ripe plantain?',
     title: 'Plantain Plantation',
-    desc: 'We’ll cut some bunches while they’re green for cooking and milling. Others will ripen for dodo. We expect our first plantain harvest in March 2027.',
+    desc: `We’ll cut some bunches while they’re green for cooking and milling. Others will ripen for dodo. We expect our first plantain harvest in ${forecasts.plantain.period}.`,
   },
   {
     id: 'palm-oil',
     link: 'From palm fruit to oil',
     title: 'Oil Palm',
-    desc: 'We’ll press the fruit into red palm oil for homes and commercial kitchens. We plan to trace each batch back to its harvest, starting with the first crop forecast for December 2026.',
+    desc: `We’ll press the fruit into red palm oil for homes and commercial kitchens. We plan to trace each batch back to its harvest, starting with the first crop forecast for ${forecasts['palm-oil'].period}.`,
   },
   {
     id: 'poultry',
     link: 'See the chickens',
     title: 'Pasture-raised Poultry',
-    desc: 'We rotate our birds across grass paddocks and provide grain and clean water. We’ll confirm when the first dressed chickens and crates of eggs are ready.',
+    desc: `We’ll move the birds between grass paddocks and provide grain and clean water. We expect our first dressed chickens and crates of eggs in ${forecasts.poultry.period}.`,
   },
 ]
 
@@ -44,8 +45,8 @@ const practices = [
     <header class="page-intro">
       <h1>How we farm<br />in Ogun State</h1>
       <p>
-        We grow three crops and raise poultry. What we do in one part of the farm affects the rest,
-        from the way we move hens across grass to how we use coconut husks as mulch.
+        We grow three crops and plan to raise poultry. We’ll move hens between paddocks to let the grass recover
+        and use coconut husks as mulch after harvest.
       </p>
     </header>
 

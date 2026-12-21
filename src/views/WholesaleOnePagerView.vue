@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TrovaraLogo from '../components/brand/TrovaraLogo.vue'
+import { forecasts, supplySummary } from '../data/forecasts'
 import { buildWhatsAppLink } from '../lib/whatsapp'
 
 const wholesaleWhatsAppLink = buildWhatsAppLink(
@@ -14,12 +15,12 @@ const products = [
   {
     name: 'Fresh Plantain',
     format: 'Green or ripe · 15 kg / 25 kg cartons · pre-cut on request',
-    window: 'First harvest · Mar 2027',
+    window: forecasts.plantain.print,
   },
   {
     name: 'Coconut',
     format: 'Mature whole fruit for retail and processing',
-    window: 'First harvest · Jun 2027',
+    window: forecasts.coconut.print,
   },
   {
     name: 'Coconut Flour',
@@ -44,12 +45,12 @@ const products = [
   {
     name: 'Pasture-raised Chicken',
     format: 'Grass-fed · whole dressed or pre-cut on request',
-    window: 'First supply forecast · Dec 2026',
+    window: forecasts.poultry.print,
   },
   {
     name: 'Pasture-raised Eggs',
-    format: 'Graded crates · first availability to be confirmed',
-    window: 'Join the waitlist',
+    format: 'Graded crates of 30 · half-crates on request',
+    window: forecasts.eggs.print,
   },
   {
     name: 'Plantain Chips',
@@ -64,7 +65,7 @@ const products = [
   {
     name: 'Palm Oil',
     format: 'Retail and food-service pack sizes planned',
-    window: 'First harvest · Dec 2026',
+    window: forecasts['palm-oil'].print,
   },
 ]
 
@@ -77,7 +78,7 @@ const supplyTerms = [
   {
     label: 'Harvest Timeline',
     title: 'Fresh and processed supply windows',
-    detail: 'Palm oil and chicken target December 2026, plantain March 2027, and coconut June 2027. Egg availability will be shared with waitlist members.',
+    detail: supplySummary,
   },
   {
     label: 'Minimum Order',
