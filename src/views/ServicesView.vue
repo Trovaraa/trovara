@@ -2,10 +2,10 @@
 const choices = [
   {
     eyebrow: 'Farm software',
-    title: 'Trovara Farm OS',
+    title: 'Trovara OS',
     body: 'Give your team a place to record fieldwork, count stock and follow a harvest from the plot to the buyer.',
     points: ['Role-based access', 'Field-friendly daily workflows', 'Records from input to sale'],
-    label: 'Explore Farm OS',
+    label: 'Explore Trovara OS',
     to: '/farm-os',
   },
   {

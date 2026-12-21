@@ -69,10 +69,10 @@ const products = useProductsStore().availableProducts
       <div>
         <h2 class="farm-title text-4xl">For other farmers</h2>
         <p class="mt-4 max-w-md leading-7 text-(--tv-note)">
-          Keep track of fieldwork and stock with Trovara Farm OS, or talk with our team about planning your own farm.
+          Keep track of fieldwork and stock with Trovara OS, or talk with our team about planning your own farm.
         </p>
         <div class="mt-3 flex flex-wrap gap-x-6">
-          <RouterLink to="/farm-os/" class="farm-link">Trovara Farm OS</RouterLink>
+          <RouterLink to="/farm-os/" class="farm-link">Trovara OS</RouterLink>
           <RouterLink to="/farm-advisory/" class="farm-link">Farm advisory</RouterLink>
         </div>
       </div>
