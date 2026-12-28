@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { compileStyle, parse } from 'vue/compiler-sfc'
 
 const root = new URL('../', import.meta.url)
 const read = (relativePath) => readFile(new URL(relativePath, root), 'utf8')
@@ -129,6 +130,37 @@ test('contact details expose phone and email actions', async () => {
   assert.match(contact, /tel:\+2348031350724/)
   assert.match(contact, /`mailto:\$\{CONTACT_EMAILS\.hello\}`/)
   assert.match(contact, /:href="info\.href"/)
+})
+
+test('marketing introductions use one column and leave horizontal padding to their page container', async () => {
+  const styles = await read('src/style.css')
+  const intro = styles.match(/@utility page-intro\s*\{([^}]+)/)?.[1]
+  assert.ok(intro)
+  assert.doesNotMatch(intro, /grid-cols-2|container-trovara/)
+  for (const page of ['Products', 'Farm', 'Wholesale', 'Contact', 'Faq', 'Careers', 'Moments']) {
+    const source = await read(`src/views/${page}View.vue`)
+    const header = source.match(/<header class="([^"]+)"/)?.[1]
+    assert.ok(header?.includes('page-intro'), page)
+    if (page === 'Products') {
+      assert.match(source, /<div class="container-trovara">\s*<StructuredData/)
+      assert.doesNotMatch(header, /container-trovara/)
+    } else {
+      assert.match(header, /container-trovara/, page)
+    }
+    if (page === 'Faq' || page === 'Careers') assert.match(header, /max-w-4xl/, page)
+  }
+})
+
+test('compiled dark mode styles for Moments stay on the gallery and upload controls', async () => {
+  const filename = 'src/views/MomentsView.vue'
+  const { descriptor } = parse(await read(filename), { filename })
+  const { code, errors } = compileStyle({
+    source: descriptor.styles[0].content, filename, scoped: true, id: 'data-v-moments',
+  })
+  assert.deepEqual(errors, [])
+  assert.doesNotMatch(code, /html\.dark\s*\{/)
+  assert.match(code, /html\.dark \.moment-card\[data-v-moments\]/)
+  assert.match(code, /html\.dark \.form-control\[data-v-moments\]/)
 })
 
 test('careers use the shared HTML-disabled markdown renderer', async () => {

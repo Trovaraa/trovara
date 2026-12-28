@@ -193,14 +193,14 @@ onMounted(() => {
 
 <template>
   <div class="moments-view">
-    <header class="page-intro order-1">
+    <header class="page-intro container-trovara order-1">
       <h1>Farm moments</h1>
       <p>Photos and videos from the people who plant, tend and harvest our crops.</p>
     </header>
 
     <!-- Upload Form -->
     <section class="upload-section">
-      <div class="container">
+      <div class="container-trovara">
         <div class="upload-card">
           <h2 class="upload-title">Share a moment</h2>
           <p class="upload-subtitle">
@@ -326,8 +326,8 @@ onMounted(() => {
 
     <!-- Gallery -->
     <section class="gallery-section">
-      <div class="container">
-        <h2 class="gallery-title">Our gallery</h2>
+      <div class="container-trovara">
+        <h2 class="farm-title text-3xl md:text-4xl mb-6">Our gallery</h2>
 
         <div v-if="loading" class="loading-state">
           <div class="spinner"></div>
@@ -383,12 +383,6 @@ onMounted(() => {
   flex-direction: column;
   min-height: 100vh;
   background: var(--tv-canvas);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
 }
 
 /* Upload Section */
@@ -517,7 +511,7 @@ onMounted(() => {
   margin: 2rem 0;
 }
 
-.consent-label {
+.form-group .consent-label {
   display: flex;
   gap: 0.75rem;
   align-items: flex-start;
@@ -586,15 +580,7 @@ onMounted(() => {
 /* Gallery Section */
 .gallery-section {
   order: 2;
-  padding: 4rem 0 6rem 0;
-}
-
-.gallery-title {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #28382f;
-  margin: 0 0 2rem 0;
-  text-align: center;
+  padding-bottom: 6rem;
 }
 
 .loading-state,
@@ -667,57 +653,52 @@ onMounted(() => {
   object-fit: cover;
 }
 
-:global(html.dark) .moments-view {
+html.dark .moments-view {
   background: linear-gradient(180deg, #121a16 0%, #0f1512 40%);
 }
 
-:global(html.dark) .upload-card,
-:global(html.dark) .moment-card {
+html.dark .upload-card,
+html.dark .moment-card {
   background: #1a2420;
   border-color: rgb(255 255 255 / 0.1);
 }
 
-:global(html.dark) .upload-title,
-:global(html.dark) .gallery-title,
-:global(html.dark) .form-group label,
-:global(html.dark) .consent-text,
-:global(html.dark) .button.secondary {
+html.dark .upload-title,
+html.dark .form-group label,
+html.dark .consent-text,
+html.dark .button.secondary {
   color: #e8eee8;
 }
 
-:global(html.dark) .upload-subtitle,
-:global(html.dark) .form-hint,
-:global(html.dark) .optional,
-:global(html.dark) .loading-state,
-:global(html.dark) .error-state,
-:global(html.dark) .empty-state {
+html.dark .upload-subtitle,
+html.dark .form-hint,
+html.dark .optional,
+html.dark .loading-state,
+html.dark .error-state,
+html.dark .empty-state {
   color: #a3b0a6;
 }
 
-:global(html.dark) .selected-file {
+html.dark .selected-file {
   color: #78c8a2;
 }
 
-:global(html.dark) .form-control {
+html.dark .form-control {
   background: #121a16;
   border-color: rgb(255 255 255 / 0.12);
   color: #e8eee8;
 }
 
-:global(html.dark) .button.secondary {
+html.dark .button.secondary {
   background: transparent;
   border-color: rgb(255 255 255 / 0.16);
 }
 
-:global(html.dark) .moment-media-wrapper {
+html.dark .moment-media-wrapper {
   background: #121a16;
 }
 
 @media (max-width: 639px) {
-  .container {
-    padding-inline: 1rem;
-  }
-
   .upload-section {
     padding: 2rem 0 3rem;
   }
@@ -736,7 +717,7 @@ onMounted(() => {
   }
 
   .gallery-section {
-    padding: 3rem 0 4.5rem;
+    padding-bottom: 4.5rem;
   }
 
   .moments-grid {

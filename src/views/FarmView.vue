@@ -42,8 +42,8 @@ const practices = [
 <template>
   <div>
 
-    <header class="page-intro">
-      <h1>How we farm<br />in Ogun State</h1>
+    <header class="page-intro container-trovara">
+      <h1>How we farm <span class="inline-block">in Ogun State</span></h1>
       <p>
         We grow three crops and plan to raise poultry. We’ll move hens between paddocks to let the grass recover
         and use coconut husks as mulch after harvest.

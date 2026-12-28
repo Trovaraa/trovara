@@ -58,9 +58,11 @@ onMounted(load)
 
 <template>
   <div>
-    <header class="page-intro">
+    <header class="page-intro container-trovara max-w-4xl">
       <h1>Work at Trovara</h1>
-      <p>Open roles on our farm team in Abeokuta, Ogun State.</p>
+      <p>
+        Open roles on our farm team <span class="inline-block">in Abeokuta, Ogun State.</span>
+      </p>
     </header>
 
     <section class="pb-16">
@@ -87,7 +89,7 @@ onMounted(load)
             class="flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4 border-t border-(--tv-border) py-7"
           >
             <div class="min-w-0 flex-1">
-              <p class="text-sm text-(--tv-leaf) mb-2">
+              <p class="text-sm text-balance text-(--tv-leaf) mb-2">
                 {{ employmentLabel[post.employmentType] || post.employmentType }}
                 <span v-if="post.engagementDetails"> · {{ post.engagementDetails }}</span>
                 <span v-if="post.department"> · {{ post.department }}</span>
@@ -98,7 +100,7 @@ onMounted(load)
                   {{ post.title }}
                 </RouterLink>
               </h2>
-              <p class="text-trovara-muted leading-relaxed">{{ post.summary }}</p>
+              <p class="text-pretty text-(--tv-note) leading-relaxed">{{ post.summary }}</p>
               <p v-if="post.applicationDeadline" class="mt-3 text-sm font-semibold text-trovara-dark">
                 Apply by {{ new Date(`${post.applicationDeadline}T00:00:00`).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' }) }}
               </p>

@@ -163,7 +163,7 @@ const contactInfo = [
   <div>
 
     <!-- Hero -->
-    <header class="page-intro">
+    <header class="page-intro container-trovara">
       <h1>Contact the farm</h1>
       <p>Ask us about a harvest, a wholesale order or a visit. We’ll reply within 24 business hours.</p>
     </header>

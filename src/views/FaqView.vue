@@ -144,7 +144,7 @@ function itemKey(category: string, i: number) {
 <template>
   <div>
 
-    <header class="page-intro">
+    <header class="page-intro container-trovara max-w-4xl">
       <h1>Common questions</h1>
       <p>Read about our farm, products and deliveries. If we’ve missed your question, get in touch and we’ll reply within one business day.</p>
     </header>
