@@ -113,8 +113,8 @@ test('serialized JavaScript cannot regress to the vulnerable script-closing vers
   for (const version of versions('serialize-javascript')) assert.ok(atLeast(version, '7.1.3'), version)
 })
 
-test('December command spawning and minifier patches are retained', () => {
-  for (const [name, minimum] of [['cross-spawn', '7.1.1'], ['terser', '5.51.3']]) {
+test('December command spawning, minifier and selector parser patches are retained', () => {
+  for (const [name, minimum] of [['cross-spawn', '7.1.1'], ['terser', '5.51.3'], ['postcss-selector-parser', '7.1.8']]) {
     assert.ok(versions(name).length > 0)
     for (const version of versions(name)) assert.ok(atLeast(version, minimum), `${name}@${version}`)
   }
