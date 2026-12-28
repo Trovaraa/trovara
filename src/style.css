@@ -128,9 +128,9 @@
 }
 
 @utility page-intro {
-  @apply container-trovara grid gap-5 pt-30 pb-12 md:grid-cols-2 md:items-end md:gap-16 md:pt-40 md:pb-16;
-  & h1 { @apply farm-title text-5xl md:text-6xl lg:text-7xl; }
-  & p { @apply leading-7 text-(--tv-note) max-w-lg; }
+  @apply grid gap-3 pt-30 pb-8 md:pt-40 md:pb-10;
+  & h1 { @apply farm-title text-[clamp(2.5rem,12.5vw,3rem)] md:text-6xl lg:text-7xl; }
+  & p { @apply max-w-2xl text-balance leading-7 text-(--tv-note) sm:text-lg; }
 }
 
 @utility farm-title {

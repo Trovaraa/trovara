@@ -78,20 +78,20 @@ watch(() => route.params.slug, load)
     <section class="pt-28 pb-12 sm:pt-32 sm:pb-16 bg-trovara-green relative overflow-hidden">
       <div class="absolute inset-0 bg-hero-pattern opacity-10 pointer-events-none" />
       <div class="container-trovara relative z-10 mx-auto max-w-4xl text-center">
-        <p class="section-subheading text-trovara-gold-300 mb-4">Careers</p>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 wrap-break-word">
+        <p class="text-xs uppercase tracking-widest font-semibold text-white mb-4">Careers</p>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white text-balance mb-4 wrap-break-word">
           {{ post?.title || 'Open role' }}
         </h1>
-        <p class="text-white/70 text-lg leading-relaxed">
+        <p class="text-white/95 text-lg text-balance leading-relaxed">
           {{ post?.summary || 'Details for this Trovara Farm opening.' }}
         </p>
       </div>
     </section>
 
-    <section class="career-detail section-padding">
+    <section class="career-detail pt-6 pb-16">
       <div class="container-trovara mx-auto max-w-3xl">
         <p class="career-back-link">
-          <RouterLink to="/careers" class="text-trovara-green font-semibold hover:underline">
+          <RouterLink to="/careers" class="farm-link">
             ← All roles
           </RouterLink>
         </p>
@@ -129,7 +129,7 @@ watch(() => route.params.slug, load)
 }
 
 .career-back-link {
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
 .career-state-card {
@@ -141,12 +141,11 @@ watch(() => route.params.slug, load)
 
 .career-role-meta {
   margin-bottom: 1.25rem;
-  color: #b6872e;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
+  color: var(--tv-leaf);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .career-facts {
@@ -162,19 +161,22 @@ watch(() => route.params.slug, load)
 .career-fact {
   min-width: 0;
   padding: 1.25rem;
-  border-bottom: 1px solid var(--tv-border);
 }
 
-.career-fact:nth-last-child(-n + 2) {
-  border-bottom: 0;
+.career-fact:nth-child(n + 3) {
+  border-top: 1px solid var(--tv-border);
 }
 
-.career-fact:nth-child(odd) {
-  border-right: 1px solid var(--tv-border);
+.career-fact:nth-child(even) {
+  border-left: 1px solid var(--tv-border);
+}
+
+.career-fact:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .career-fact dt {
-  color: var(--tv-muted-text);
+  color: var(--tv-note);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -190,20 +192,26 @@ watch(() => route.params.slug, load)
   overflow-wrap: anywhere;
 }
 
+.career-body :deep(p + p) {
+  margin-top: 0.8rem;
+}
+
 .career-body :deep(h2),
 .career-body :deep(h3) {
   margin: 1.5rem 0 0.6rem;
   color: var(--tv-ink);
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1.25;
 }
 .career-body :deep(p),
 .career-body :deep(li) {
-  color: var(--tv-muted-text);
+  color: var(--tv-note);
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
 .career-body :deep(ul) {
+  list-style: disc;
   padding-left: 1.2rem;
   margin: 0.75rem 0;
 }
@@ -212,12 +220,12 @@ watch(() => route.params.slug, load)
   overflow-wrap: anywhere;
 }
 .career-body :deep(li::marker) {
-  color: #b6872e;
+  color: var(--tv-leaf);
 }
 
 .career-application-instructions {
   margin-top: 2rem;
-  color: var(--tv-muted-text);
+  color: var(--tv-note);
   line-height: 1.65;
   white-space: pre-line;
 }
@@ -227,14 +235,9 @@ watch(() => route.params.slug, load)
     grid-template-columns: 1fr;
   }
 
-  .career-fact,
-  .career-fact:nth-last-child(-n + 2) {
-    border-right: 0;
-    border-bottom: 1px solid var(--tv-border);
-  }
-
-  .career-fact:last-child {
-    border-bottom: 0;
+  .career-fact + .career-fact {
+    border-left: 0;
+    border-top: 1px solid var(--tv-border);
   }
 }
 </style>

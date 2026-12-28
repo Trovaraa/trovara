@@ -85,7 +85,7 @@ const productLines = [
 
 <template>
   <div>
-    <header class="page-intro">
+    <header class="page-intro container-trovara">
       <h1>Wholesale supply</h1>
       <div>
         <p>
