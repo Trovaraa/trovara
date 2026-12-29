@@ -62,7 +62,8 @@ router.afterEach((to) => {
       </RouterView>
     </main>
     <TheFooter />
-    <WhatsAppButton v-if="!bannerOpen" />
+    <!-- On narrow article pages the shortcut covers the text. Chat stays in the menu. -->
+    <WhatsAppButton v-if="!bannerOpen" :class="{ 'max-lg:hidden': route.name === 'journal-post' }" />
     <InstallPrompt v-if="!bannerOpen" />
   </div>
 </template>
