@@ -1,0 +1,55 @@
+name: Signal the dependency coordinator
+
+on:
+  workflow_call:
+
+permissions:
+  id-token: write
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      # This job must succeed even on unrelated events. Production rejects
+      # skipped jobs on main. Never download or execute the caller's code.
+      - name: Check GitHub event identity
+        id: source
+        shell: bash
+        env:
+          ENABLED: ${{ vars.DEPENDENCY_EVENTS }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          const env = process.env
+          const { repository, workflow_run: run } = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8'))
+          const repos = new Map([['Trovaraa/trovara-shop', 1339415647], ['Trovaraa/trovara-os', 1289600618]])
+          const id = repos.get(env.GITHUB_REPOSITORY)
+          if (!id || env.GITHUB_EVENT_NAME !== 'workflow_run' || env.GITHUB_REF !== 'refs/heads/main' ||
+              repository?.id !== id || repository.full_name !== env.GITHUB_REPOSITORY) {
+            throw new Error('Untrusted caller')
+          }
+          if (env.ENABLED !== 'true' || run?.conclusion !== 'success' || run.head_repository?.id !== id) process.exit(0)
+          const pr = run.event === 'pull_request' &&
+            ['.github/workflows/ci.yml', '.github/workflows/security.yml', '.github/workflows/shared-npm.yml'].includes(run.path)
+          const dependabot = run.actor?.id === 49699333 && run.actor.login === 'dependabot[bot]' &&
+            run.head_branch.startsWith('dependabot/npm_and_yarn/')
+          const sync = run.actor?.id === 369691740 && run.actor.login === 'trovaraa-shared-npm[bot]' &&
+            /^automation\/shared-npm-[a-f0-9]{40}$/.test(run.head_branch)
+          const release = run.event === 'push' && run.head_branch === 'main' && run.path === '.github/workflows/production.yml'
+          if (release || (pr && (dependabot || sync))) appendFileSync(env.GITHUB_OUTPUT, 'send=true\n')
+          JS
+      - name: Issue a short-lived App token for Marketing only
+        if: steps.source.outputs.send == 'true'
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23lianKanVc5krcVsL
+          owner: Trovaraa
+          repositories: trovara
+          permission-contents: write
+      - name: Request fresh discovery without passing PR data
+        if: steps.source.outputs.send == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh api --method POST repos/Trovaraa/trovara/dispatches --silent -f event_type=trovara-dependency-ready
