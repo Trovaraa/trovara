@@ -1,10 +1,12 @@
 # Dependency automation
 
+The [PR verifier](../.github/workflows/dependency-receipt.yml) handles requests from the installed App. Only that handler needs pull request write access to publish a result. The [alert workflow](../.github/workflows/dependency-events.yml) uses issue write access and cannot edit PRs. When updating the verifier, check the script reference in both workflows.
+
 [Dependency automation](https://github.com/Trovaraa/trovara/actions/workflows/dependency-automation.yml) checks Marketing, Shop and OS at minutes 17 and 47 each hour UTC. GitHub may delay scheduled jobs. On Marketing, set the Actions repository variable `DEPENDENCY_AUTOMERGE` to `true` to enable it. Delete the variable or set it to `false` to stop future merges. Cancel any active coordinating run as well if a stop must take effect immediately. To hold a single PR, mark it as a draft or add a label named `hold`. Already merged changes follow the existing release process.
 
 ## Operator controls
 
-Run the workflow on main. The default `preview` lists the plan without writing. The `probe` option sends test events to the three repositories without commenting, merging or deploying. Check each repository’s **Dependency checks and alerts** run for the result. It checks the current release jobs and that the owner can receive GitHub issues. The `apply` option runs one normal cycle when the switch is enabled.
+Run the workflow on main. The default `preview` lists the plan without writing. The `probe` option sends test events to the three repositories without commenting, merging or deploying. Check each repository’s **Dependency PR verification** run for the result. It checks the current release jobs and that the owner can receive GitHub issues. The `apply` option runs one normal cycle when the switch is enabled.
 
 A failed dependency PR, production workflow, coordinator or shared publication opens an issue in the affected repository and assigns and mentions @adefemi171. Repeated failures of the same workflow on the same commit reuse the existing alert. The owner’s GitHub notification preferences determine email and mobile delivery. Check the linked run and resolve the issue after recovery. Keep private details in the original repository. Policy exclusions stay open for manual review. A failed shared version comparison on the original Dependabot branch can be expected while the catalog is being updated.
 
@@ -15,6 +17,6 @@ A failed dependency PR, production workflow, coordinator or shared publication o
 - Only the Marketing main environment `shared-npm-sync` holds the App key. The coordinator requests a short-lived installation token for the three projects. It reads JSON and GitHub metadata without installing packages or running PR code. It creates catalog PRs and uses the normal GitHub merge API with the verified head SHA. No branch protection bypass or workflow write access is used.
 - Each repository uses its local Actions token to check its own PR workflow runs, jobs, statuses and previous main deployment. A GitHub Actions comment binds the result to the PR, head, base and a fresh random challenge. Results time out after three minutes. The coordinator rechecks the head, main, reviews, labels and mergeability before each merge. GitHub enforces the PR head SHA at merge time. Main can still advance in the interval before the API receives the request.
 - A push to main triggers the existing deployment and smoke checks. OS and Shop independently verify both the merged PR and the new main revision. Marketing builds and publishes via Netlify. Recover via the normal production runbook. Do not retry a superseded deployment.
-- A verifier change needs a new reviewed SHA in the Shop and OS `dependency-events.yml` files. Keep the workflow names and job lists synchronized with each project's CI and release gates.
+- A verifier change needs a new reviewed SHA in the Shop and OS `dependency-events.yml` and `dependency-receipt.yml` files. Keep the workflow names and job lists synchronized with each project's CI and release gates.
 
 Run `node --test tests/dependency-automation.test.mjs tests/dependency-guard.test.mjs` to simulate approval, denial, timeouts, shared coordination and failure notifications without contacting GitHub.
