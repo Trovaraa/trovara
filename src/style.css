@@ -236,7 +236,9 @@
   }
 
   & a {
-    @apply text-trovara-green font-medium hover:underline;
+    @apply font-semibold underline underline-offset-4;
+    color: var(--tv-leaf);
+    overflow-wrap: anywhere;
   }
 }
 
