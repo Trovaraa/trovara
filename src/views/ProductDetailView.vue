@@ -181,7 +181,7 @@ watch(
           <div
             v-for="item in [
               { q: 'What does “pasture-raised” actually mean?', a: 'The hens will spend their days outdoors, foraging on grass. We’ll move them to fresh pasture regularly.' },
-              { q: 'Can I order eggs now?', a: `Not yet. We expect the first crates in ${forecasts.eggs.period}. You can join the waitlist for free today.` },
+              { q: 'Can I order eggs now?', a: `${forecasts.eggs.note}. You can join the waitlist for free today.` },
               { q: 'Where will you deliver?', a: 'We plan nationwide delivery across Nigeria once egg supply opens. Timing and logistics will be confirmed by destination, order size, and product handling needs.' },
               { q: 'What happens after I join?', a: 'We’ll contact you when orders open with prices and details on how to buy.' },
             ]"

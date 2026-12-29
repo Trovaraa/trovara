@@ -1,35 +1,36 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SectionHeader from '../components/ui/SectionHeader.vue'
 import InfographicFigure from '../components/ui/InfographicFigure.vue'
 import ProduceImage from '../components/products/ProduceImage.vue'
 import { forecasts } from '../data/forecasts'
 
-const operations = [
+const operations = computed(() => [
   {
     id: 'coconut',
     link: 'Inside a coconut',
     title: 'Coconut Plantation',
-    desc: `Our coconut trees grow in well-draining tropical soil. We grow other crops between the palms and add organic matter to the soil. We expect to pick the first mature coconuts in ${forecasts.coconut.period}.`,
+    desc: `Our coconut trees grow in well-draining tropical soil. We grow other crops between the palms and add organic matter to the soil. ${forecasts.coconut.note}.`,
   },
   {
     id: 'plantain',
     link: 'Green or ripe plantain?',
     title: 'Plantain Plantation',
-    desc: `We’ll cut some bunches while they’re green for cooking and milling. Others will ripen for dodo. We expect our first plantain harvest in ${forecasts.plantain.period}.`,
+    desc: `We’ll cut some bunches while they’re green for cooking and milling. Others will ripen for dodo. ${forecasts.plantain.note}.`,
   },
   {
     id: 'palm-oil',
     link: 'From palm fruit to oil',
     title: 'Oil Palm',
-    desc: `We’ll press the fruit into red palm oil for homes and commercial kitchens. We plan to trace each batch back to its harvest, starting with the first crop forecast for ${forecasts['palm-oil'].period}.`,
+    desc: `We’ll press the fruit into red palm oil for homes and commercial kitchens. We plan to trace each batch back to its harvest. ${forecasts['palm-oil'].note}.`,
   },
   {
     id: 'poultry',
     link: 'See the chickens',
     title: 'Pasture-raised Poultry',
-    desc: `We’ll move the birds between grass paddocks and provide grain and clean water. We expect our first dressed chickens and crates of eggs in ${forecasts.poultry.period}.`,
+    desc: `We’ll move the birds between grass paddocks and provide grain and clean water. Chicken · ${forecasts.poultry.note}. Eggs · ${forecasts.eggs.note}.`,
   },
-]
+])
 
 const practices = [
   { title: 'Reusing by-products', desc: 'We use coconut husks as mulch and turn poultry manure into fertiliser.' },
