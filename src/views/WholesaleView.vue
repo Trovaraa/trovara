@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SectionHeader from '../components/ui/SectionHeader.vue'
 import HarvestCalendar from '../components/ui/HarvestCalendar.vue'
 import TestimonialsSection from '../components/ui/TestimonialsSection.vue'
@@ -11,40 +12,40 @@ const wholesaleWhatsAppLink = buildWhatsAppLink(
   "Hi Trovara Farm, I'd like to discuss a bulk order for hotels/supermarkets."
 )
 
-const harvestWindows = [
+const harvestWindows = computed(() => [
   {
     product: 'Palm oil',
     period: forecasts['palm-oil'].period,
-    status: 'forecast' as const,
+    status: forecasts['palm-oil'].status,
     note: 'We’ll confirm pack sizes before orders open.',
   },
   {
     product: 'Pasture-raised chicken',
     period: forecasts.poultry.period,
-    status: 'forecast' as const,
+    status: forecasts.poultry.status,
     note: 'Join the waitlist for updates on the first dressed birds.',
   },
   {
     product: 'Pasture-raised eggs',
     period: forecasts.eggs.period,
-    status: 'forecast' as const,
+    status: forecasts.eggs.status,
     note: 'Join the waitlist for updates on the first crates.',
   },
   {
     product: 'Plantain',
     period: forecasts.plantain.period,
-    status: 'forecast' as const,
+    status: forecasts.plantain.status,
     note: 'First commercial harvest forecast',
   },
   {
     product: 'Coconut',
     period: forecasts.coconut.period,
-    status: 'forecast' as const,
+    status: forecasts.coconut.status,
     note: 'First harvest forecast. Flour, oil, milk and chips are planned to follow.',
   },
-]
+])
 
-const productLines = [
+const productLines = computed(() => [
   {
     title: 'Palm Oil',
     detail: 'Traceable palm oil planned for retail and food-service buyers.',
@@ -80,7 +81,7 @@ const productLines = [
     detail: 'Farm-fresh crates for homes, hospitality, and retail once supply opens.',
     points: [forecasts.eggs.note, 'Crates of 30, with half-crates on request'],
   },
-]
+])
 </script>
 
 <template>

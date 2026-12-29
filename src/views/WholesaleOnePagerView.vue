@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import TrovaraLogo from '../components/brand/TrovaraLogo.vue'
 import { forecasts, supplySummary } from '../data/forecasts'
 import { buildWhatsAppLink } from '../lib/whatsapp'
@@ -11,7 +12,7 @@ function printPage() {
   window.print()
 }
 
-const products = [
+const products = computed(() => [
   {
     name: 'Fresh Plantain',
     format: 'Green or ripe · 15 kg / 25 kg cartons · pre-cut on request',
@@ -67,9 +68,9 @@ const products = [
     format: 'Retail and food-service pack sizes planned',
     window: forecasts['palm-oil'].print,
   },
-]
+])
 
-const supplyTerms = [
+const supplyTerms = computed(() => [
   {
     label: 'Delivery Coverage',
     title: 'Nationwide across Nigeria',
@@ -78,7 +79,7 @@ const supplyTerms = [
   {
     label: 'Harvest Timeline',
     title: 'Fresh and processed supply windows',
-    detail: supplySummary,
+    detail: supplySummary.value,
   },
   {
     label: 'Minimum Order',
@@ -100,7 +101,7 @@ const supplyTerms = [
     title: 'Graded to your specs',
     detail: 'Orders are graded to buyer requirements. Lot IDs, dispatch checks, and handling rules are agreed before fulfilment.',
   },
-]
+])
 
 const orderSteps = [
   {

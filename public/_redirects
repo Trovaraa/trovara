@@ -1,3 +1,4 @@
+/availability-api  https://os.trovara.farm/public/product-availability  200!
 /lot-api/*     https://os.trovara.farm/public/lots/:splat  200!
 /brand-api     https://os.trovara.farm/public/brand  200!
 /brand-api/    https://os.trovara.farm/public/brand  200!
