@@ -2,7 +2,15 @@
 
 The [PR verifier](../.github/workflows/dependency-receipt.yml) handles requests from the installed App. Only that handler needs pull request write access to publish a result. The [alert workflow](../.github/workflows/dependency-events.yml) uses issue write access and cannot edit PRs. When updating the verifier, check the script reference in both workflows.
 
-[Dependency automation](https://github.com/Trovaraa/trovara/actions/workflows/dependency-automation.yml) checks Marketing, Shop and OS at minutes 17 and 47 each hour UTC. GitHub may delay scheduled jobs. On Marketing, set the Actions repository variable `DEPENDENCY_AUTOMERGE` to `true` to enable it. Delete the variable or set it to `false` to stop future merges. Cancel any active coordinating run as well if a stop must take effect immediately. To hold a single PR, mark it as a draft or add a label named `hold`. Already merged changes follow the existing release process.
+[Dependency automation](https://github.com/Trovaraa/trovara/actions/workflows/dependency-automation.yml) scans Marketing, Shop and OS together. On Marketing, set the Actions repository variable `DEPENDENCY_AUTOMERGE` to `true` to enable it. Delete the variable or set it to `false` to stop future merges. Cancel any active coordinating run as well if a stop must take effect immediately. To hold a single PR, mark it as a draft or add a label named `hold`. Already merged changes follow the existing release process.
+
+## Automatic scans
+
+The timer targets one successful scan per UTC half hour on each Marketing main revision. It requests delivery at minutes 07 and 37, with retries ten and twenty minutes later. A successful scheduled run for that revision in the same half hour suppresses duplicate work before token creation. A failed history lookup allows the scan. [GitHub can delay or drop scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), including all three attempts. Check the event and the **Process verified compatible updates** step in Actions to distinguish a scan from a duplicate.
+
+Successful Marketing deployment, security and Lighthouse workflows can also start a scan after a main push or a same-repository dependency bot PR check. Only trusted main code runs. Completion events share the timer's concurrency group and may repeat discovery twice at two-minute intervals if other checks are still running. All normal merge requirements still apply. Shop and OS changes alone rely on the timer or the next Marketing event.
+
+Dependabot creates PRs on its own schedule. Marketing checks npm weekly on Tuesdays at 14:35 UTC. Its site-only group keeps independent updates separate from shared catalog changes. Before proposing a catalog change, the coordinator gives new independent PRs up to ten minutes to pass their checks. Existing catalog proposals and outstanding syncs still take priority. GitHub Actions updates remain subject to human review.
 
 ## Operator controls
 

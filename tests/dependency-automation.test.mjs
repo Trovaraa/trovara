@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { app, bot, projects, receipt } from '../scripts/dependency-guard.mjs'
 import { allowed, approved, candidate, compatible, inspect, ready, signed } from '../scripts/dependency-policy.mjs'
-import { coordinate, mergeBatch, publishCatalog } from '../scripts/dependency-automation.mjs'
+import { coordinate, mergeBatch, publishCatalog, scan } from '../scripts/dependency-automation.mjs'
 
 const main = 'a'.repeat(40)
 const head = 'b'.repeat(40)
@@ -164,11 +164,59 @@ test('coordinator previews without writes, prioritizes shared upgrades, and neve
   })
 })
 
+test('check completions retry only when waiting, with bounded retries and fresh discovery', async () => {
+  for (const [event, waits, count] of [['workflow_run', 1, 2], ['workflow_run', 10, 3],
+    ['workflow_run', 0, 1], ['schedule', 10, 1], ['workflow_dispatch', 10, 1]]) {
+    let runs = 0
+    const delays = []
+    await scan(event, () => ++runs <= waits ? 'waiting' : undefined, ms => delays.push(ms))
+    assert.equal(runs, count)
+    assert.deepEqual(delays, Array(count - 1).fill(120_000))
+  }
+})
+
+test('fresh site updates get a bounded chance before a catalog proposal changes their base', async () => {
+  const writes = []
+  const fresh = mockApi('other', writes)
+  const shared = mockApi('vue', writes)
+  let age = 0
+  const request = async (repo, path, body) => {
+    const useSite = repo === 'trovara' && !body
+    const data = await (useSite ? fresh : shared)(repo, path, body)
+    if (useSite && path.startsWith('pulls?state=open')) data[0].created_at = new Date(Date.now() - age).toISOString()
+    return data
+  }
+  const merged = []
+  const merge = batch => merged.push(batch[0].repo)
+  await coordinate({ main, versions, revision, mode: 'preview' }, request, merge)
+  assert.deepEqual(merged, [])
+  await coordinate({ main, versions, revision, mode: 'apply' }, request, merge)
+  assert.deepEqual(merged, ['trovara'])
+  assert.deepEqual(writes, [])
+  age = 11 * 60_000
+  await coordinate({ main, versions, revision, mode: 'apply' }, request, merge)
+  assert.equal(writes.at(-1).path, 'pulls')
+})
+
+test('timer de-duplicates only successful scheduled scans on the same revision and UTC half hour', () => {
+  const source = readFileSync(new URL('../.github/workflows/dependency-automation.yml', import.meta.url), 'utf8')
+  const minutes = Array.from(source.matchAll(/cron: '([\d,]+) \* \* \* \*'/g), m => m[1].split(',').map(Number)).flat()
+  assert.deepEqual(minutes.sort((a, b) => a - b), [7, 17, 27, 37, 47, 57])
+  assert.match(source, /event=schedule&status=success/)
+  assert.match(source, /\.created_at >= \$since and \.head_sha == \$sha/)
+  assert.match(source, /steps.timer.outputs.covered != 'true'/)
+  assert.match(source, /github.event_name != 'workflow_dispatch' && 'apply' \|\| inputs.mode \|\| 'preview'/)
+})
+
 test('privileged job is main-only, uses pinned actions, and never executes dependency code', () => {
   const source = readFileSync(new URL('../.github/workflows/dependency-automation.yml', import.meta.url), 'utf8')
   assert.match(source, /environment: shared-npm-sync/)
   assert.match(source, /github.ref == 'refs\/heads\/main'/)
   assert.match(source, /vars.DEPENDENCY_AUTOMERGE == 'true'/)
-  assert.doesNotMatch(source, /pull_request|npm (install|ci)|permission-workflows|skip-token-revoke|secrets: inherit/)
+  assert.match(source, /workflow_run\.head_repository\.full_name == github\.repository/)
+  assert.match(source, /workflow_run\.actor\.id == 49699333/)
+  assert.match(source, /workflow_run\.actor\.id == 369691740/)
+  assert.match(source, /ref: \$\{\{ github\.sha \}\}/)
+  assert.doesNotMatch(source, /^\s*pull_request(_target)?:|npm (install|ci)|permission-workflows|skip-token-revoke|secrets: inherit|download-artifact|head_sha \}\}/m)
   for (const [, ref] of source.matchAll(/uses: (\S+)/g)) assert.match(ref, /@[a-f0-9]{40}$/)
 })

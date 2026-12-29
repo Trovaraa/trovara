@@ -107,7 +107,10 @@ export async function verify(repo, event, request = api) {
 
 export async function notify(repo, run, request = api) {
   if (!['failure', 'timed_out', 'action_required', 'startup_failure', 'stale', 'cancelled'].includes(run.conclusion)) return
-  const main = run.head_branch === 'main' && ['push', 'schedule', 'workflow_dispatch', 'repository_dispatch'].includes(run.event)
+  // A newer completion event can replace a pending scan in the concurrency group.
+  const automatic = run.event === 'workflow_run' && run.name === 'Dependency automation' && run.conclusion !== 'cancelled'
+  const main = run.head_branch === 'main' &&
+    (automatic || ['push', 'schedule', 'workflow_dispatch', 'repository_dispatch'].includes(run.event))
   const pull = run.event === 'pull_request' && run.head_repository?.full_name === 'Trovaraa/' + repo &&
     /^(dependabot\/|automation\/shared-npm-)/.test(run.head_branch)
   if (!main && !pull) return

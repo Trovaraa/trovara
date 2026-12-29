@@ -65,7 +65,10 @@ export async function mergeBatch(batch, request = api, sleep = wait) {
   } }))
   for (const { repo, data, kind } of checks) {
     const pr = await request(repo, 'pulls/' + data.number)
-    if (!ready(repo, pr, data, kind, [])) return console.log('Waiting for merge readiness.')
+    if (!ready(repo, pr, data, kind, [])) {
+      console.log('Waiting for merge readiness.')
+      return 'waiting'
+    }
   }
   for (const { repo, data } of checks) {
     await request(repo, 'dispatches', { event_type: 'trovara-dependency-check', client_payload: data })
@@ -79,7 +82,7 @@ export async function mergeBatch(batch, request = api, sleep = wait) {
       if (approved(comments, data)) pending.delete(check)
       if (comments.some(c => actionsUser(c.user) && c.body?.startsWith(receipt(data, 'hold')))) {
         console.log('Waiting for successful PR and production checks.')
-        return
+        return 'waiting'
       }
     }
   }
@@ -169,6 +172,14 @@ export async function coordinate({ versions, revision, main, mode }, request = a
     }
     batch = [proposal.item]
   } else if (JSON.stringify(versions) !== JSON.stringify(next)) {
+    // Let independent PRs finish their checks before a catalog merge changes
+    // their base. A stalled PR must not block shared updates indefinitely.
+    const fresh = npm.filter(({ pr }) => Date.now() - Date.parse(pr.created_at) < 10 * 60_000)
+    if (fresh.length) {
+      console.log('Checking fresh independent updates before proposing shared changes.')
+      for (const item of fresh) if (write) await merge([item], request)
+      return 'waiting'
+    }
     console.log('Shared changes need a catalog PR first.')
     if (write) await publishCatalog(main, next, request)
     return
@@ -178,22 +189,37 @@ export async function coordinate({ versions, revision, main, mode }, request = a
   if (!batch.length) return console.log('No eligible PRs.')
   if (!write) return console.log('Preview complete. No writes.')
   // Only a shared batch depends on other repos passing together.
-  if (pending.length) await merge(batch, request)
-  else for (const item of batch) await merge([item], request)
+  if (pending.length) return merge(batch, request)
+  let outcome
+  for (const item of batch) {
+    if (await merge([item], request) === 'waiting') outcome = 'waiting'
+  }
+  return outcome
+}
+
+// Marketing checks can finish several minutes before OS CI. Always rediscover
+// the PRs and their bases before requesting new, single-use verification.
+export async function scan(event, check, sleep = wait) {
+  const retries = event === 'workflow_run' ? 2 : 0
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    if (attempt) await sleep(120_000)
+    if (await check() !== 'waiting') break
+  }
 }
 
 async function run() {
   const env = process.env
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
   if (env.GITHUB_REPOSITORY !== 'Trovaraa/trovara' || env.GITHUB_REF !== 'refs/heads/main' ||
-    !['schedule', 'workflow_dispatch'].includes(env.GITHUB_EVENT_NAME) || env.GITHUB_SHA !== git('rev-parse', 'HEAD')) {
+    !['schedule', 'workflow_run', 'workflow_dispatch'].includes(env.GITHUB_EVENT_NAME) || env.GITHUB_SHA !== git('rev-parse', 'HEAD')) {
     throw new Error('Expected main in the coordinating repository')
   }
   const mode = env.MODE
+  if (!['apply', 'preview', 'probe'].includes(mode)) throw new Error('Invalid mode')
   if (mode === 'apply' && env.ENABLED !== 'true') throw new Error('Automatic merge is paused')
   const revision = git('log', '-1', '--format=%H', 'HEAD', '--', catalog)
   const versions = JSON.parse(readFileSync(catalog, 'utf8'))
-  await coordinate({ main: env.GITHUB_SHA, versions, revision, mode })
+  await scan(env.GITHUB_EVENT_NAME, () => coordinate({ main: env.GITHUB_SHA, versions, revision, mode }))
 }
 
 // Never print repository data from exceptions in a public log.
