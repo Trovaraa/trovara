@@ -1,5 +1,7 @@
 # Updating shared npm packages
 
+[Dependency automation](dependency-automation.md) can propose and merge eligible stable updates when enabled. The sync workflow only opens PRs. The separate coordinator verifies each project and merges qualified PRs. Follow the manual procedure below for changes that require review or when automation is paused.
+
 Edit [shared-npm.json](../shared-npm.json) once in the Marketing checkout. Use the reviewed stable version with the existing prefix. For example, `^3.5.47` declares a compatible range and locks 3.5.47. An exact pin such as `14.0.8` stays exact. Keep app-specific packages, Node versions, build steps and security controls in their own repositories.
 
 ## Open coordinated pull requests
