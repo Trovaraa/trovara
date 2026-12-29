@@ -164,6 +164,31 @@ test('coordinator previews without writes, prioritizes shared upgrades, and neve
   })
 })
 
+test('stale PRs stay untouched until a fresh signed head on current main passes inspection', async () => {
+  const writes = []
+  const merged = []
+  const mock = mockApi('other', writes)
+  const oldHead = 'd'.repeat(40)
+  let stale = true
+  const request = async (repo, path, body) => {
+    if (path.startsWith('pulls?state=open') && stale) {
+      const old = pr(repo)
+      old.head.sha = oldHead
+      return [old]
+    }
+    if (path === 'commits/' + oldHead) return { ...commit, sha: oldHead, parents: [{ sha: revision }] }
+    return mock(repo, path, body)
+  }
+  const cycle = () => coordinate({ versions, revision, main, mode: 'apply' }, request,
+    batch => merged.push(batch[0].repo))
+  await cycle()
+  assert.deepEqual(writes, [])
+  assert.deepEqual(merged, [])
+  stale = false
+  await cycle()
+  assert.deepEqual(merged, projects)
+})
+
 test('check completions retry only when waiting, with bounded retries and fresh discovery', async () => {
   for (const [event, waits, count] of [['workflow_run', 1, 2], ['workflow_run', 10, 3],
     ['workflow_run', 0, 1], ['schedule', 10, 1], ['workflow_dispatch', 10, 1]]) {
