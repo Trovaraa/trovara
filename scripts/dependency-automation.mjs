@@ -104,14 +104,6 @@ export async function mergeBatch(batch, request = api, sleep = wait) {
   }
 }
 
-async function rebaseOnce(repo, pr, request) {
-  const endpoint = 'issues/' + pr.number + '/comments'
-  const key = '<!-- dependency-rebase ' + pr.head.sha + ' -->'
-  const comments = await list(repo, endpoint, request)
-  if (comments.some(c => c.user.login === app && c.body.includes(key))) return
-  await request(repo, endpoint, { body: '@dependabot rebase\n\n' + key })
-}
-
 export async function coordinate({ versions, revision, main, mode }, request = api, merge = mergeBatch) {
   if (!revisionPattern.test(revision) || !revisionPattern.test(main)) throw new Error('Invalid revision')
   const write = mode === 'apply'
@@ -145,8 +137,10 @@ export async function coordinate({ versions, revision, main, mode }, request = a
         continue
       }
       if (result.stale) {
-        if (write && kind === 'npm') await rebaseOnce(repo, pr, request)
-        else if (kind !== 'npm') throw new Error('Stale shared PR. Review the current batch.')
+        if (kind !== 'npm') throw new Error('Stale shared PR. Review the current batch.')
+        // Dependabot rejects commands posted by installation accounts. Never
+        // rewrite its branch or reuse checks against the previous base.
+        console.log('::warning::Stale npm PR held for a Dependabot refresh. Check the next version update run.')
         continue
       }
       const item = { repo, pr, kind }
