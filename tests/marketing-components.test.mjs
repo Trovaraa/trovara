@@ -89,6 +89,13 @@ test('floating WhatsApp shortcut prepares one draft and leaves sending to the vi
   assert.match(helper, /\?text=\$\{encodeURIComponent\(trimmedMessage\)\}/)
 })
 
+test('narrow Journal articles leave the reading column clear and keep chat in the menu', async () => {
+  const [app, navbar] = await Promise.all([read('src/App.vue'), read('src/components/TheNavbar.vue')])
+  assert.match(app, /<WhatsAppButton[^>]*'max-lg:hidden': route\.name === 'journal-post'/)
+  assert.match(navbar, /href: chatUrl, ariaLabel: 'Chat on WhatsApp'/)
+  assert.match(navbar, /id="mobile-navigation"[\s\S]*?v-for="link in primaryLinks"/)
+})
+
 test('journal routes show one contextual newsletter form instead of repeating the footer form', async () => {
   const [footer, journal, post] = await Promise.all([
     read('src/components/TheFooter.vue'),
