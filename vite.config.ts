@@ -71,6 +71,11 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       // Public lot JSON (Trovara OS). Same-origin so CSP connect-src 'self' works.
+      '/availability-api': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+        rewrite: () => '/public/product-availability',
+      },
       '/lot-api': {
         target: 'http://127.0.0.1:3000',
         changeOrigin: true,

@@ -11,20 +11,35 @@ const products = useProductsStore().allProducts
 const published = products.filter((product) => product.available && product.id !== 'coming-soon')
 const root = new URL('../', import.meta.url)
 
-test('all five products show matching first dates in the waitlist and pack specifications', () => {
-  const expected = {
-    coconut: ['First harvest', 'June 2028'],
-    plantain: ['First harvest', 'March 2027'],
-    'palm-oil': ['First harvest', 'March 2027'],
-    poultry: ['First supply', 'March 2027'],
-    eggs: ['First supply', 'March 2027'],
-  }
-  for (const [id, [label, period]] of Object.entries(expected)) {
-    const product = published.find((item) => item.id === id)
+test('OS publishes and withdraws distinct months on the same product cards, specs and summaries', async t => {
+  const { refreshAvailability, supplySummary } = await import('../src/data/forecasts.ts')
+  const months = { coconut: '2098-06', plantain: '2097-03', 'palm-oil': '2097-03', poultry: '2097-04', eggs: '2097-05' }
+  const periods = { coconut: 'June 2098', plantain: 'March 2097', 'palm-oil': 'March 2097', poultry: 'April 2097', eggs: 'May 2097' }
+  const fetchMock = t.mock.method(globalThis, 'fetch', async (path, options) => {
+    assert.equal(path, '/availability-api')
+    assert.equal(options.cache, 'no-store')
+    assert.equal(options.credentials, 'omit')
+    return Response.json({ availabilityMonths: months })
+  })
+  for (const product of published) assert.equal(product.availabilityNote, 'Date to be confirmed')
+  await refreshAvailability()
+  for (const [id, period] of Object.entries(periods)) {
+    const product = published.find(item => item.id === id)
     assert.ok(product?.waitlist, id)
-    assert.equal(product.availabilityNote, `${label} forecast for ${period}`, id)
-    assert.equal(product.specs.find((row) => row.label === label)?.value, `${period} (forecast)`, id)
+    assert.equal(product.availabilityNote, 'Expected ' + period, id)
+    assert.equal(product.specs.find(row => row.label === 'Expected availability')?.value, period, id)
   }
+  assert.match(supplySummary.value, /plantain and palm oil in March 2097/)
+  assert.match(supplySummary.value, /chicken in April 2097/)
+  assert.match(supplySummary.value, /eggs in May 2097/)
+  fetchMock.mock.mockImplementation(async () => Response.json({ availabilityMonths: { eggs: '2097-13', plantain: '2098-11' } }))
+  await refreshAvailability()
+  assert.equal(supplySummary.value, 'We expect plantain in November 2098.')
+  assert.equal(published.find(item => item.id === 'eggs').availabilityNote, 'Date to be confirmed')
+  fetchMock.mock.mockImplementation(async () => { throw new Error('offline') })
+  await refreshAvailability()
+  for (const product of published) assert.equal(product.availabilityNote, 'Date to be confirmed')
+  assert.doesNotMatch(supplySummary.value, /209[78]/)
 })
 
 test('all published products have local catalogue artwork, including the non-story chicken page', async () => {

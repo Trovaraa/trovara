@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import { refreshAvailability } from './data/forecasts'
 import { createPinia } from 'pinia'
 import { registerSW } from 'virtual:pwa-register'
 import router from './router'
@@ -28,6 +29,11 @@ app.use(createPinia())
 app.use(router)
 
 app.mount('#app')
+
+void refreshAvailability()
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void refreshAvailability()
+})
 
 // After mount, so this router hook runs after the one usePageMeta registers and
 // reports the new page title rather than the previous one.

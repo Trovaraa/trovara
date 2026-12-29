@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { supplySummary } from '../data/forecasts'
 import { buildWhatsAppLink } from '../lib/whatsapp'
 
@@ -13,7 +13,7 @@ interface FaqGroup {
   items: FaqItem[]
 }
 
-const faqs: FaqGroup[] = [
+const faqs = computed<FaqGroup[]>(() => [
   {
     category: 'Products & Quality',
     items: [
@@ -23,7 +23,7 @@ const faqs: FaqGroup[] = [
       },
       {
         q: 'When will products be available?',
-        a: `${supplySummary} Join the waitlist on the product page and we’ll let you know when orders open.`,
+        a: `${supplySummary.value} Join the waitlist on the product page and we’ll let you know when orders open.`,
       },
       {
         q: 'What plantain varieties do you grow?',
@@ -123,7 +123,7 @@ const faqs: FaqGroup[] = [
       },
     ],
   },
-]
+])
 
 const openItems = ref<Set<string>>(new Set())
 const faqWhatsAppLink = buildWhatsAppLink("Hi Trovara Farm, I have a question and would like support from your team.")
