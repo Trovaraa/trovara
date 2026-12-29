@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { app, bot, green, notify, verify } from '../scripts/dependency-guard.mjs'
 
@@ -6,6 +7,20 @@ const sender = { type: 'Bot', login: app, id: 369691740 }
 const user = { type: 'Bot', login: bot, id: 49699333 }
 const data = { base: 'a'.repeat(40), head: 'b'.repeat(40), nonce: '0'.repeat(32), number: 42 }
 const event = { sender, client_payload: data }
+
+test('PR receipt permissions are isolated from the alert listener', () => {
+  const workflow = name => readFileSync(new URL('../.github/workflows/' + name + '.yml', import.meta.url), 'utf8')
+  const verify = workflow('dependency-receipt')
+  assert.match(verify, /repository_dispatch:\s+types: \[trovara-dependency-check\]/)
+  assert.match(verify, /pull-requests: write/)
+  assert.match(verify, /github\.event\.sender\.id == 369691740/)
+  assert.match(verify, /github\.ref == 'refs\/heads\/main'/)
+  assert.doesNotMatch(verify, /workflow_run:|pull_request:|pull_request_target:|issues: write|contents: write|secrets\./)
+  const alerts = workflow('dependency-events')
+  assert.match(alerts, /issues: write/)
+  assert.match(alerts, /pull-requests: read/)
+  assert.doesNotMatch(alerts, /repository_dispatch:|pull-requests: write/)
+})
 const repo = 'trovara-os'
 const pull = { state: 'open', user, base: { ref: 'main', sha: data.base },
   head: { repo: { full_name: 'Trovaraa/' + repo }, sha: data.head } }
