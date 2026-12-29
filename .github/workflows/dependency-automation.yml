@@ -1,0 +1,60 @@
+name: Dependency automation
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Preview, verify all three receivers, or process eligible PRs
+        options: [preview, probe, apply]
+        default: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trovara-dependency-automation
+  cancel-in-progress: false
+
+jobs:
+  coordinate:
+    if: >-
+      github.repository == 'Trovaraa/trovara' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.DEPENDENCY_AUTOMERGE == 'true')
+    runs-on: ubuntu-latest
+    environment: shared-npm-sync
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.nvmrc
+            /shared-npm.json
+            /scripts/dependency-guard.mjs
+            /scripts/dependency-policy.mjs
+            /scripts/dependency-automation.mjs
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Issue a scoped installation token
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.SHARED_NPM_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SHARED_NPM_APP_PRIVATE_KEY }}
+          owner: Trovaraa
+          repositories: trovara,trovara-shop,trovara-os
+          permission-contents: ${{ inputs.mode == 'preview' && 'read' || 'write' }}
+          permission-pull-requests: ${{ (inputs.mode == 'preview' || inputs.mode == 'probe') && 'read' || 'write' }}
+      - name: Process verified compatible updates
+        run: node scripts/dependency-automation.mjs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          MODE: ${{ github.event_name == 'schedule' && 'apply' || inputs.mode }}
+          ENABLED: ${{ vars.DEPENDENCY_AUTOMERGE }}
