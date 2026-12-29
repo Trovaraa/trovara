@@ -108,7 +108,9 @@ export async function verify(repo, event, request = api) {
 export async function notify(repo, run, request = api) {
   if (!['failure', 'timed_out', 'action_required', 'startup_failure', 'stale', 'cancelled'].includes(run.conclusion)) return
   // A newer completion event can replace a pending scan in the concurrency group.
-  const automatic = run.event === 'workflow_run' && run.name === 'Dependency automation' && run.conclusion !== 'cancelled'
+  if (run.name === 'Dependency automation' && run.conclusion === 'cancelled' &&
+    ['workflow_run', 'repository_dispatch'].includes(run.event)) return
+  const automatic = run.event === 'workflow_run' && ['Dependency automation', 'Dependency scan request'].includes(run.name)
   const main = run.head_branch === 'main' &&
     (automatic || ['push', 'schedule', 'workflow_dispatch', 'repository_dispatch'].includes(run.event))
   const pull = run.event === 'pull_request' && run.head_repository?.full_name === 'Trovaraa/' + repo &&

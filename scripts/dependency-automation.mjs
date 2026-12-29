@@ -3,7 +3,7 @@ import { randomBytes, createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { setTimeout as wait } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
-import { actionsUser, api, app, projects, receipt } from './dependency-guard.mjs'
+import { actionsUser, api, app, identity, projects, receipt } from './dependency-guard.mjs'
 import { allowed, approved, candidate, compatible, inspect, ready, signed } from './dependency-policy.mjs'
 
 const marketing = 'trovara'
@@ -194,18 +194,24 @@ export async function coordinate({ versions, revision, main, mode }, request = a
 // Marketing checks can finish several minutes before OS CI. Always rediscover
 // the PRs and their bases before requesting new, single-use verification.
 export async function scan(event, check, sleep = wait) {
-  const retries = event === 'workflow_run' ? 2 : 0
+  const retries = ['workflow_run', 'repository_dispatch'].includes(event) ? 2 : 0
   for (let attempt = 0; attempt <= retries; attempt++) {
     if (attempt) await sleep(120_000)
     if (await check() !== 'waiting') break
   }
 }
 
+export function validTrigger(name, event) {
+  if (name !== 'repository_dispatch') return ['schedule', 'workflow_run', 'workflow_dispatch'].includes(name)
+  return event?.action === 'trovara-dependency-ready' && identity(event.sender) && event.sender.login === app
+}
+
 async function run() {
   const env = process.env
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+  const event = env.GITHUB_EVENT_NAME === 'repository_dispatch' ? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')) : null
   if (env.GITHUB_REPOSITORY !== 'Trovaraa/trovara' || env.GITHUB_REF !== 'refs/heads/main' ||
-    !['schedule', 'workflow_run', 'workflow_dispatch'].includes(env.GITHUB_EVENT_NAME) || env.GITHUB_SHA !== git('rev-parse', 'HEAD')) {
+    !validTrigger(env.GITHUB_EVENT_NAME, event) || env.GITHUB_SHA !== git('rev-parse', 'HEAD')) {
     throw new Error('Expected main in the coordinating repository')
   }
   const mode = env.MODE
