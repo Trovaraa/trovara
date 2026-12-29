@@ -120,3 +120,18 @@ test('alerts go to the owner once, contain a run link, and ignore successful and
   assert.deepEqual(issues[0].assignees, ['adefemi171'])
   assert.match(issues[0].body, /trovara-os\/actions\/runs\/42/)
 })
+
+test('alerts include failed automatic scans and ignore replaced pending scans', async () => {
+  const writes = []
+  const request = async (_, path, body) => {
+    if (body) writes.push(body)
+    return []
+  }
+  const run = { workflow_id: 1, id: 42, event: 'workflow_run', head_branch: 'main', head_sha: data.base,
+    conclusion: 'failure', name: 'Dependency automation' }
+  await notify('trovara', { ...run, conclusion: 'cancelled' }, request)
+  await notify('trovara', { ...run, name: 'Other workflow' }, request)
+  assert.equal(writes.length, 0)
+  await notify('trovara', run, request)
+  assert.equal(writes.length, 1)
+})

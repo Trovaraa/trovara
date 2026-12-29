@@ -4,8 +4,15 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "tuesday"
+      time: "14:35"
+      timezone: "Etc/UTC"
     open-pull-requests-limit: 10
     groups:
+      # Keep site-only updates eligible while shared versions go through the catalog.
+      npm-site:
+        patterns: ["@fontsource/inter", "@vueuse/core", "markdown-it", "@types/markdown-it"]
+        update-types: ["minor", "patch"]
       npm-compatible-updates:
         update-types:
           - "minor"
