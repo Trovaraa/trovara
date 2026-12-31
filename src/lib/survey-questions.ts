@@ -1,4 +1,4 @@
-export const SURVEY_CONSENT_VERSION = '1.0'
+export const SURVEY_CONSENT_VERSION = '1.1'
 
 export type SurveyOption = { value: string; label: string }
 

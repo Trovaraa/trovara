@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { websiteSurvey } from '../lib/survey-opens'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import NewsletterSubscribe from './ui/NewsletterSubscribe.vue'
@@ -29,7 +30,7 @@ const links = {
     { label: 'Farm Advisory', to: '/farm-advisory' },
     { label: 'Wholesale',     to: '/wholesale' },
     { label: 'FAQ',           to: '/faq' },
-    { label: 'Food survey',   to: '/survey' },
+    { label: 'Food survey',   to: websiteSurvey },
     { label: 'Contact',       to: '/contact' },
   ],
   products: [

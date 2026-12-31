@@ -151,6 +151,19 @@ function validateSurvey(body) {
   return { payload }
 }
 
+const openChannels = new Set([
+  'qr', 'whatsapp', 'telegram', 'linkedin', 'instagram', 'facebook', 'tiktok', 'website', 'referral', 'other', 'untracked',
+])
+
+function validateOpen(body) {
+  if (Object.keys(body).length !== 4 || body.analyticsConsent !== true || !openChannels.has(body.channel)
+    || typeof body.visitId !== 'string'
+    || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.visitId)) {
+    return { error: 'Invalid survey visit.' }
+  }
+  return { payload: { event: 'open', analyticsConsent: true, channel: body.channel, visitId: body.visitId } }
+}
+
 export default async function handler(request) {
   reportPreviewRuntime(request)
   if (request.method !== 'POST') {
@@ -167,11 +180,12 @@ export default async function handler(request) {
   if (honeyHit) return honeyHit
 
   const ip = getClientIp(request)
-  if (!rateLimit(ip, 'survey', MAX_REQUESTS, WINDOW_MS)) {
+  const isOpen = parsed.body.event === 'open'
+  if (!rateLimit(ip, isOpen ? 'survey-open' : 'survey', isOpen ? 60 : MAX_REQUESTS, WINDOW_MS)) {
     return json(429, { ok: false, error: 'Too many requests. Please try again later.' })
   }
 
-  const validated = validateSurvey(parsed.body)
+  const validated = isOpen ? validateOpen(parsed.body) : validateSurvey(parsed.body)
   if ('error' in validated) {
     return json(400, { ok: false, error: validated.error })
   }
