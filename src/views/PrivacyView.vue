@@ -53,6 +53,7 @@ const dataWeCollect = [
 const dataUses = [
   'Respond to your enquiries, quotes, and support requests.',
   'Understand how households buy fresh food when you complete the customer food survey, and follow up only if you ask us to.',
+  'Count completed surveys by link source. Where you provide an email, we can match it to a verified Shop account to count welcome Credit activations and first purchases by source. These reports show totals.',
   'Process and fulfil orders, deliveries, and wholesale or partnership arrangements.',
   'Send you newsletters and updates - only where you have subscribed, and always with an option to unsubscribe.',
   'Improve our website, products, and customer experience using aggregated analytics.',
@@ -351,6 +352,12 @@ const thirdParties = [
                   It is not used to track you, and it does not keep personal form data offline.
                 </p>
                 <h3 class="text-lg font-bold text-trovara-dark pt-2">Your analytics choice</h3>
+                <p>
+                  If you allow analytics, we also count visits to the survey by link source, including QR links.
+                  A random code in your tab’s session storage prevents repeat counts for the same source
+                  within 30 minutes. We store the code, source and time of the visit separately from your answers.
+                  You can still complete the survey if you decline analytics.
+                </p>
                 <p>
                   Analytics is the only non-essential technology on this site, and
                   <strong>none of it loads until you allow it</strong>. On your first visit we ask you
