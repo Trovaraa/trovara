@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { consent } from '../lib/consent'
+import { recordSurveyOpen } from '../lib/survey-opens'
 import BrandIcon from '../components/brand/BrandIcon.vue'
 import { submitSurvey } from '../lib/survey'
 import { SOCIAL_LINKS } from '../lib/social'
@@ -70,20 +72,33 @@ function restoreDraft() {
     const raw = sessionStorage.getItem(DRAFT_KEY)
     if (!raw) return
     const draft = JSON.parse(raw) as { step?: number; form?: Record<string, unknown> }
-    if (draft.form && typeof draft.form === 'object') Object.assign(form, emptySurveyForm(), draft.form)
+    if (draft.form && typeof draft.form === 'object') {
+      // Reconfirm the current disclosure even when restoring an older draft.
+      Object.assign(form, emptySurveyForm(), draft.form, { consent: false })
+    }
     if (typeof draft.step === 'number' && draft.step >= 0 && draft.step < SURVEY_STEPS.length) {
       step.value = draft.step
     }
   } catch {
-    sessionStorage.removeItem(DRAFT_KEY)
+    clearDraft()
   }
 }
 
 function clearDraft() {
-  sessionStorage.removeItem(DRAFT_KEY)
+  try { sessionStorage.removeItem(DRAFT_KEY) } catch { /* Tab storage can be disabled. */ }
 }
 
-onMounted(restoreDraft)
+const route = useRoute()
+function measureOpen() {
+  if (route.name === 'survey' && !submitted.value) void recordSurveyOpen(consent.value === 'granted')
+}
+onMounted(() => {
+  restoreDraft()
+  measureOpen()
+  document.addEventListener('visibilitychange', measureOpen)
+})
+watch([consent, () => route.fullPath], measureOpen, { flush: 'post' })
+onBeforeUnmount(() => document.removeEventListener('visibilitychange', measureOpen))
 watch([step, form], persistDraft, { deep: true })
 
 function selectOne(field: 'location' | 'household' | 'frequency' | 'sourceMatters' | 'shopPreference' | 'priceExpectation' | 'heardFrom' | 'followUp' | 'topFrustration', value: string) {
@@ -568,8 +583,9 @@ async function handleSubmit() {
                 />
                 <span>
                   I agree that Trovara Farm may store my survey answers to understand how households buy fresh food.
-                  If I share a WhatsApp number or email, Trovara may use it only to follow up about this survey or a
-                  farm-to-table test, as described in the
+                  Trovara counts responses by link. If I share my email, Trovara can match it to my Shop account
+                  to report welcome Credits and first purchases by channel. Any follow-up I request is about
+                  this survey or a farm-to-table test, as described in the
                   <RouterLink to="/privacy" class="font-semibold text-trovara-green underline underline-offset-2 hover:text-trovara-dark">
                     Privacy Notice
                   </RouterLink>.

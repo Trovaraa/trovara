@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { forgetSurveyVisits } from './survey-opens'
 
 /** Analytics consent choice, shared by the banner, the footer, and analytics.ts. */
 const STORAGE_KEY = 'trovara-analytics-consent'
@@ -21,6 +22,7 @@ export const consent = ref<ConsentChoice | null>(readStored())
 export const bannerOpen = ref(consent.value === null)
 
 export function setConsent(choice: ConsentChoice) {
+  if (choice === 'denied') forgetSurveyVisits()
   consent.value = choice
   bannerOpen.value = false
   try {

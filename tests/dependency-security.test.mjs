@@ -71,11 +71,15 @@ test('November runtime security floor is pinned for builds and CI', () => {
 
 test('glob cancellation and minimatch amplification fixes are present in every affected copy', () => {
   assert.ok(versions('glob').length > 0)
-  for (const version of versions('glob')) assert.ok(atLeast(version, '14.0.2'), version)
+  for (const version of versions('glob')) assert.ok(atLeast(version, '15.0.14'), version)
   for (const version of versions('minimatch')) {
     const major = Number(version.split('.')[0])
-    if (major >= 7) assert.ok(atLeast(version, '11.0.10'), version)
+    if (major >= 7) assert.ok(atLeast(version, '11.0.25'), version)
   }
+})
+
+test('YAML resource limit fixes are retained', () => {
+  for (const version of versions('js-yaml')) assert.ok(atLeast(version, '4.3.3'), version)
 })
 
 test('Vite and Vitest mocker include October security fixes in every installed copy', () => {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { websiteSurvey } from '../lib/survey-opens'
 import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import TrovaraLogo from './brand/TrovaraLogo.vue'
@@ -31,7 +32,7 @@ const moreLinks = [
   { label: 'Moments', to: '/moments/' },
   { label: 'Careers', to: '/careers/' },
   { label: 'FAQ', to: '/faq/' },
-  { label: 'Food survey', to: '/survey/' },
+  { label: 'Food survey', to: websiteSurvey },
   { label: 'Contact', to: '/contact/' },
 ]
 
@@ -90,7 +91,7 @@ function onResize() {
 }
 
 function childPath(to: string) {
-  return to.split('#')[0].replace(/\/+$/, '') || '/'
+  return to.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
 }
 
 function navLinkActive(to: string) {

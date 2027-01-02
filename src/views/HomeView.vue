@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { websiteSurvey } from '../lib/survey-opens'
 import { useProductsStore } from '../stores/products'
 import InfographicFigure from '../components/ui/InfographicFigure.vue'
 import { SHOP_ACCOUNT_URL } from '../lib/shop-account'
@@ -81,7 +82,7 @@ const products = useProductsStore().availableProducts
         <p class="mt-4 max-w-md leading-7 text-(--tv-note)">
           Tell us what you buy and how often. Your answers help us decide which crops and pack sizes to offer.
         </p>
-        <RouterLink to="/survey/" class="farm-link mt-3">Take the 3-minute food survey</RouterLink>
+        <RouterLink :to="websiteSurvey" class="farm-link mt-3">Take the 3-minute food survey</RouterLink>
       </div>
     </section>
   </div>

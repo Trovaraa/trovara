@@ -36,7 +36,6 @@
     "@vitejs/plugin-vue": "^5.2.4",
     "eslint": "^9.39.5",
     "eslint-plugin-vue": "^10.14.0",
-    "glob": "14.0.9",
     "globals": "^16.5.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
@@ -51,7 +50,9 @@
     "@rollup/plugin-node-resolve@16.0.3": {
       "deepmerge": "npm:lodash.merge@4.6.2"
     },
-    "glob": "$glob",
+    "workbox-build": {
+      "glob": "15.0.20"
+    },
     "source-map": "0.8.0"
   }
 }

@@ -59,6 +59,20 @@ function request(body) {
   })
 }
 
+test('only forwards a consented, minimal open through the survey proxy', async () => {
+  const outbound = []
+  globalThis.fetch = async (url, options) => {
+    outbound.push({ url, body: JSON.parse(options.body) })
+    return Response.json({ ok: true, accepted: true }, { status: 202 })
+  }
+  const open = { event: 'open', analyticsConsent: true, channel: 'qr', visitId: '01234567-0000-4000-8000-0123456789ab' }
+  for (const bad of [{ analyticsConsent: false }, { contact: 'private' }, { channel: 'x@example.org' }, { visitId: '123' }]) {
+    assert.equal((await surveyHandler(request({ ...open, ...bad }))).status, 400)
+  }
+  assert.equal((await surveyHandler(request(open))).status, 200)
+  assert.deepEqual(outbound, [{ url: 'https://os.example/public/surveys', body: open }])
+})
+
 test('survey proxies the validated OS contract', async () => {
   let outbound
   globalThis.fetch = async (url, options) => {
